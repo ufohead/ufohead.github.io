@@ -130,6 +130,7 @@ function renderFooter() {
       <span>© 2026 ${esc(SITE.owner)} · ${esc(t(SITE.location))}</span>
       <div class="footer-links">
         <a href="${safeHref(SITE.githubUrl)}" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="${safeHref(SITE.linkedinUrl)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="mailto:${esc(SITE.email)}">Email</a>
         <span>${esc(copy.footerRight)}</span>
       </div>
@@ -260,6 +261,7 @@ function renderHome() {
             <div class="hero-actions">
               <button type="button" class="btn btn-primary" data-action="jump-section" data-section="projects">${esc(copy.heroCtaPrimary)}</button>
               <a class="btn" href="${safeHref(SITE.githubUrl)}" target="_blank" rel="noopener noreferrer">${esc(copy.heroCtaGithub)}</a>
+              <a class="btn" href="${safeHref(SITE.linkedinUrl)}" target="_blank" rel="noopener noreferrer">${esc(copy.heroCtaLinkedin)}</a>
               <a class="btn" href="mailto:${esc(SITE.email)}">${esc(copy.heroCtaEmail)}</a>
             </div>
             <div class="hero-footer-strip">
@@ -405,6 +407,7 @@ function renderHome() {
               <a class="btn btn-primary" href="mailto:${esc(SITE.email)}"><span>${esc(copy.supportMailBtn)}</span><span aria-hidden="true">✉</span></a>
               <a class="btn" href="https://github.com/ufohead/tubeSummary-support/issues" target="_blank" rel="noopener noreferrer"><span>${esc(copy.supportIssueBtn.replace(" ↗", ""))}</span><span aria-hidden="true">↗</span></a>
               <a class="btn" href="${safeHref(SITE.githubUrl)}" target="_blank" rel="noopener noreferrer"><span>${esc(copy.supportGithubBtn.replace(" ↗", ""))}</span><span aria-hidden="true">↗</span></a>
+              <a class="btn" href="${safeHref(SITE.linkedinUrl)}" target="_blank" rel="noopener noreferrer"><span>${esc(copy.supportLinkedinBtn.replace(" ↗", ""))}</span><span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </div>
