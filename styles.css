@@ -294,6 +294,18 @@ img {
   font-size: 0.81rem;
 }
 
+.btn-accent-soft {
+  background: var(--coral-soft);
+  border-color: #ebc3b4;
+  color: #b44729;
+}
+
+.btn-accent-soft:hover {
+  background: #f7dfd5;
+  border-color: var(--coral);
+  color: #9e391f;
+}
+
 .btn-link {
   background: transparent;
   border: none;
@@ -311,6 +323,10 @@ img {
 .btn-link:hover {
   text-decoration: underline;
   text-underline-offset: 0.22em;
+}
+
+.btn-link-coral {
+  color: #b44729;
 }
 
 .btn-link-light {
@@ -598,7 +614,14 @@ main {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: 0.45rem 0.55rem;
+  flex-wrap: wrap;
+}
+
+.series-member-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
   flex-wrap: wrap;
 }
 

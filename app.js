@@ -86,7 +86,12 @@ function renderStatusDot(statusKey, dark = false) {
 function renderExternalLink(link, variantClass = "") {
   const isMail = String(link.url || "").startsWith("mailto:");
   const targetAttr = isMail ? "" : ` target="_blank" rel="noopener noreferrer"`;
-  const baseClass = variantClass || (link.primary ? "btn btn-primary" : "btn");
+  const defaultClass = link.primary
+    ? "btn btn-primary"
+    : link.kind === "subscribe"
+      ? "btn btn-accent-soft"
+      : "btn";
+  const baseClass = variantClass || defaultClass;
   const arrow = isMail ? "✉" : "↗";
   return `<a class="${baseClass}" href="${safeHref(link.url)}"${targetAttr}>${esc(t(link.label))} <span aria-hidden="true">${arrow}</span></a>`;
 }
@@ -152,8 +157,10 @@ function renderNewsSeriesCard() {
       <div class="series-members">
         ${members
           .map((m) => {
-            const kindLabel = m.id === "ai-x-digest" ? copy.seriesLabelRead : copy.seriesLabelListen;
+            const isNewsletter = m.id === "ai-x-digest";
+            const kindLabel = isNewsletter ? copy.seriesLabelRead : copy.seriesLabelListen;
             const primaryLink = m.links[0];
+            const subscribeLink = m.links.find((l) => l.kind === "subscribe");
             return `
               <article class="series-member">
                 <div class="series-member-head">
@@ -166,7 +173,14 @@ function renderNewsSeriesCard() {
                 </div>
                 <p class="series-member-desc">${esc(t(m.shortDigest))}</p>
                 <div class="series-member-actions">
-                  <a class="btn-link" href="${safeHref(primaryLink.url)}" target="_blank" rel="noopener noreferrer">${esc(copy.openWebShort)}</a>
+                  <div class="series-member-links">
+                    <a class="btn-link" href="${safeHref(primaryLink.url)}" target="_blank" rel="noopener noreferrer">${esc(isNewsletter ? copy.readShort : copy.listenShort)}</a>
+                    ${
+                      subscribeLink
+                        ? `<a class="btn-link btn-link-coral" href="${safeHref(subscribeLink.url)}" target="_blank" rel="noopener noreferrer">${esc(copy.subscribeShort)}</a>`
+                        : ""
+                    }
+                  </div>
                   <button type="button" class="btn btn-sm" data-action="open-project" data-id="${esc(m.id)}">${esc(copy.detailDetailsBtn)}</button>
                 </div>
               </article>
