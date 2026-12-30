@@ -1,5 +1,5 @@
 export const SITE = {
-  brand: "ufohead AI Works",
+  brand: "ufohead Projects",
   owner: "Sheng-Wen Tseng (ufohead)",
   location: { zh: "台北，台灣", en: "Taipei, Taiwan" },
   githubUrl: "https://github.com/ufohead",
@@ -7,105 +7,108 @@ export const SITE = {
   updated: "2026-12-30",
 };
 
+export const SERIES = {
+  "news-maniac": {
+    id: "news-maniac",
+    name: { zh: "新聞狂系列", en: "Newsaholic Series" },
+    badge: { zh: "每日資訊流 · 3 項作品", en: "Daily Briefings · 3 Works" },
+    tagline: {
+      zh: "每天用聽的與用讀的，把台灣時事、台股財經與 AI Coding 動態濃縮成高訊噪比資訊流。",
+      en: "Daily audio and written briefings turning Taiwan news, financial markets, and AI coding updates into high-signal digests.",
+    },
+    disclosure: {
+      zh: "全系列明確標示 AI 輔助整理與公開來源，提醒對照原始報導查證。",
+      en: "All editions disclose AI-assisted curation and point back to original public reporting.",
+    },
+    aggregateStats: {
+      zh: "Podcast 448+ 集 · 電子報第 90 版",
+      en: "448+ Podcast eps · Issue #90",
+    },
+    memberIds: ["ai-taiwan-daily", "ai-finance-daily", "ai-x-digest"],
+  },
+};
+
 export const UI_COPY = {
   zh: {
-    navFeatured: "精選作品",
-    navAll: "全部作品",
-    navBuilding: "開發中",
-    navAbout: "關於我",
-    heroTitle: "把日常痛點，交給 AI 做成順手工具",
+    navWall: "作品牆",
+    navCatalog: "全部目錄",
+    navAbout: "關於與聯絡",
+    heroEyebrow: "TAIPEI · 2025–2026 · 6 PROJECTS",
+    heroTitleLine1: "日常的小痛點",
+    heroTitleLine2: "轉化為",
+    heroTitleAccent: "順手的小工具",
     heroLead:
-      "這裡整理我用 AI 協作完成的 side projects，涵蓋社區物業管理雙 LINE Bot、兩檔每日新聞 Podcast、AI Coding 電子報、YouTube 摘要擴充功能，以及開發中的 macOS App。",
-    heroCtaPrimary: "看看全部作品",
-    heroCtaGithub: "GitHub 主頁",
-    matStampLeft: "6 AI PROJECTS · 2025–2026",
-    matStampRight: "CLICK STICKER TO OPEN",
-    statsHeading: "目前累積進度",
-    statsSub: "依 2026 年 12 月各平台公開資訊整理",
-    featuredHeading: "先從這幾個開始",
-    featuredSub: "涵蓋瀏覽器擴充、社區自動化、每日語音與文字資訊流",
-    allHeading: "全部作品",
-    allSub: "點擊任一卡片查看完整功能、技術堆疊與常見問題",
-    buildingHeading: "開發中與開源支援",
-    buildingSub: "持續迭代中的專案與公開問題回報入口",
-    aboutHeading: "關於我",
+      "整理我用 AI 協作完成的 side projects，涵蓋新聞狂系列（兩檔每日 Podcast 與 AI Coding 電子報）、YouTube 摘要擴充功能、社區物業雙 LINE Bot，以及開發中的 macOS App。",
+    heroCtaPrimary: "瀏覽全部 6 項",
+    heroCtaGithub: "GitHub ↗",
+    heroCtaEmail: "Email",
+    heroSummary: "4 項已上線 · 1 組私有部署 · 1 項開發中",
+    catalogHeading: "全部作品目錄",
+    catalogSub: "依系列與用途快速篩選，點擊卡片查看完整功能、技術堆疊與常見問題",
+    aboutHeading: "關於我與作法",
     aboutBio1:
-      "我是 Sheng-Wen Tseng（ufohead），住在台北的軟體開發者。這組作品從自己的日常需求出發，透過 AI 協作把想法快速做成能每天運作的產品與自動化流程。",
+      "我是 Sheng-Wen Tseng（ufohead），住在台北的軟體開發者。這些專案從自己的日常需求出發，透過 AI 協作把想法快速做成能每天運作的工具與資訊流。",
     aboutBio2:
-      "從社區住戶報修、通勤聽新聞到篩選 YouTube 影片與追蹤 AI Coding 動態，我偏好輕量、隱私優先、少維護成本的架構。",
-    aboutStats: "已上線公開 4 項 · 社區實戰私有專案 1 組（雙 Bot） · 開發中 macOS App 1 項",
-    aboutGithub: "前往 GitHub",
-    aboutEmail: "寫信給我",
-    capHeading: "關注的領域與作法",
+      "無論是通勤聽新聞、篩選 YouTube 影片或處理社區報修，我偏好輕量、隱私優先、少維護成本的架構。",
+    aboutStats: "已上線公開 4 項（含新聞狂系列 3 項）· 社區實戰雙 Bot 1 組 · 開發中 Swift App 1 項",
     supportHeading: "想交流或回報問題？",
     supportLead:
-      "如果你正在使用 TubeSummary、想討論物業管理 LINE Bot 導入經驗，或對每日 AI 新聞工作流有興趣，歡迎直接聯繫。",
-    supportCardTitle: "直接寄信給開發者",
-    supportCardDesc: "合作交流、功能建議或 Bug 回報都會用 Email 回覆，TubeSummary 也可直接開 GitHub Issue。",
+      "使用 TubeSummary 遇到問題、想討論物業管理 LINE Bot 導入經驗，或對新聞狂系列工作流有興趣，歡迎直接聯繫。",
     supportMailBtn: "寄信至 ufohead@gmail.com",
-    supportIssueBtn: "TubeSummary 問題回報",
+    supportIssueBtn: "TubeSummary 問題回報 ↗",
+    supportGithubBtn: "前往 GitHub ↗",
     footerRight: "GitHub Pages 純靜態部署 · 無追蹤碼",
-    backHome: "← 返回全部作品",
+    backHome: "← 返回作品牆",
     detailFeatures: "核心功能",
     detailHighlights: "近期代表內容 / 亮點",
     detailStack: "技術與平台",
     detailFaq: "常見問題",
-    detailDetailsBtn: "詳細介紹",
+    detailDetailsBtn: "詳情",
     detailViewMore: "查看詳情 →",
     detailPrev: "← 上一個作品",
     detailNext: "下一個作品 →",
+    detailSeriesMore: "新聞狂系列其他作品",
     detailEmptyFilter: "這個分類目前沒有作品。",
-    podcastPairName: "AI 每日雙 Podcast",
-    podcastPairSub: "新聞狂製作 · 每天用聽的掌握台灣時事與台股財經",
-    podcastPairDesc:
-      "《AI台灣日報》與《AI財經日報》分別聚焦台灣綜合新聞與台股／全球財經，以 AI 整理公開報導並於 SoundOn 與 Apple Podcasts 日更。",
-    podcastPairBullets: [
-      "AI台灣日報：2025–2026 日更，累計 345+ 集，約 8–13 分鐘掌握政治、社會、科技與生活頭條",
-      "AI財經日報：2026 日更，累計 103+ 集，約 7–12 分鐘追蹤台股盤前、外資動向與總經新聞",
-      "兩檔節目皆明確標示 AI 生成與公開新聞來源，提醒聽眾對照原始報導查證事實",
-    ],
-    detailTaiwanBtn: "台灣日報詳情",
-    detailFinanceBtn: "財經日報詳情",
     detailNoticePrivate: "此專案程式碼為私有儲存庫，以下僅展示已公開架構與流程說明。",
+    tubeSpecs: ["實用 9/10", "娛樂 6/10", "8 家 AI / 免 Key", "Grid View 2.0"],
+    linebotResidentLabel: "住戶端",
+    linebotResidentText: "線上報修、防頻繁與去重建議、周邊公車動態查詢",
+    linebotAdminLabel: "管理中心",
+    linebotAdminText: "Google Apps Script + Gemini API 自動建檔會議與廠商會勘",
+    openWebShort: "收聽 / 開啟 ↗",
+    seriesLabelListen: "Podcast",
+    seriesLabelRead: "電子報",
   },
   en: {
-    navFeatured: "Featured",
-    navAll: "All Projects",
-    navBuilding: "Building",
+    navWall: "Projects",
+    navCatalog: "Catalog",
     navAbout: "About",
-    heroTitle: "Turning daily friction into small AI tools",
+    heroEyebrow: "TAIPEI · 2025–2026 · 6 PROJECTS",
+    heroTitleLine1: "Turning small daily friction",
+    heroTitleLine2: "into",
+    heroTitleAccent: "handy tools",
     heroLead:
-      "A catalog of side projects built with AI collaboration, covering dual property-management LINE Bots, two daily news podcasts, a coding newsletter, a YouTube Chrome extension, and an in-progress macOS app.",
-    heroCtaPrimary: "Browse all projects",
-    heroCtaGithub: "GitHub Profile",
-    matStampLeft: "6 AI PROJECTS · 2025–2026",
-    matStampRight: "CLICK STICKER TO OPEN",
-    statsHeading: "At a glance",
-    statsSub: "Verified from public store, podcast, and web pages as of Dec 2026",
-    featuredHeading: "Start with these",
-    featuredSub: "Browser extension, community automation, daily audio, and newsletter workflows",
-    allHeading: "All projects",
-    allSub: "Select any tile to inspect features, stack notes, and FAQ",
-    buildingHeading: "In progress & public support",
-    buildingSub: "Active builds and open issue trackers",
-    aboutHeading: "About",
+      "Side projects built with AI collaboration: the Newsaholic Series (two daily podcasts and a coding newsletter), a YouTube Chrome extension, dual property-management LINE Bots, and a macOS app in development.",
+    heroCtaPrimary: "Browse all 6",
+    heroCtaGithub: "GitHub ↗",
+    heroCtaEmail: "Email",
+    heroSummary: "4 live · 1 private deployment · 1 WIP",
+    catalogHeading: "Full project catalog",
+    catalogSub: "Filter by series or focus. Select any card for features, stack notes, and FAQ.",
+    aboutHeading: "About & approach",
     aboutBio1:
-      "I am Sheng-Wen Tseng (ufohead), a software developer based in Taipei. These projects come from everyday routines and use AI-assisted workflows to ship maintainable tools fast.",
+      "I am Sheng-Wen Tseng (ufohead), a software developer in Taipei. These tools grow out of everyday routines and rely on AI-assisted workflows to ship fast and stay durable.",
     aboutBio2:
-      "Whether automating apartment repairs, listening to morning news, or triaging YouTube videos, I favor lightweight, privacy-first architectures with minimal upkeep.",
-    aboutStats: "4 publicly live · 1 private production suite (dual LINE Bots) · 1 macOS app in development",
-    aboutGithub: "GitHub",
-    aboutEmail: "Send email",
-    capHeading: "Focus areas",
+      "From morning audio news to YouTube triage and community repairs, I favor lightweight, privacy-first architectures with minimal upkeep.",
+    aboutStats: "4 publicly live (3 in Newsaholic Series) · 1 private dual-bot suite · 1 Swift app WIP",
     supportHeading: "Questions or feedback?",
     supportLead:
-      "Reach out if you use TubeSummary, want to compare notes on property-management LINE Bots, or are curious about daily AI news pipelines.",
-    supportCardTitle: "Write to the developer",
-    supportCardDesc: "Replies go through email. TubeSummary bugs and requests can also be opened on GitHub Issues.",
+      "Reach out if you use TubeSummary, want to compare notes on property-management LINE Bots, or are curious about the Newsaholic daily pipeline.",
     supportMailBtn: "Email ufohead@gmail.com",
-    supportIssueBtn: "TubeSummary Issues",
+    supportIssueBtn: "TubeSummary Issues ↗",
+    supportGithubBtn: "Visit GitHub ↗",
     footerRight: "Static GitHub Pages · Zero trackers",
-    backHome: "← Back to all projects",
+    backHome: "← Back to project wall",
     detailFeatures: "Key features",
     detailHighlights: "Recent highlights",
     detailStack: "Stack & platforms",
@@ -114,19 +117,17 @@ export const UI_COPY = {
     detailViewMore: "View details →",
     detailPrev: "← Previous project",
     detailNext: "Next project →",
+    detailSeriesMore: "More from Newsaholic Series",
     detailEmptyFilter: "No projects match this category.",
-    podcastPairName: "Daily AI Podcasts",
-    podcastPairSub: "By 新聞狂 · Taiwan headlines and market briefings",
-    podcastPairDesc:
-      "AI Taiwan Daily and AI Finance Daily turn public reporting into concise daily audio briefings hosted on SoundOn and Apple Podcasts.",
-    podcastPairBullets: [
-      "AI Taiwan Daily: 345+ episodes (2025–2026), 8–13 min episodes covering Taiwan politics, tech, economy, and society",
-      "AI Finance Daily: 103+ episodes (2026), 7–12 min episodes focused on Taiwan equities, institutional flows, and macro news",
-      "Both shows disclose AI generation and advise listeners to cross-check facts against original sources",
-    ],
-    detailTaiwanBtn: "Taiwan Daily details",
-    detailFinanceBtn: "Finance Daily details",
     detailNoticePrivate: "Source code is hosted in a private repository. Only confirmed architecture and workflows are listed here.",
+    tubeSpecs: ["Utility 9/10", "Fun 6/10", "8 AI APIs / Keyless", "Grid View 2.0"],
+    linebotResidentLabel: "Resident",
+    linebotResidentText: "Repair tickets, deduplicated suggestions, live gate bus arrivals",
+    linebotAdminLabel: "Admin",
+    linebotAdminText: "Google Apps Script + Gemini API auto-filing for meetings & vendors",
+    openWebShort: "Open ↗",
+    seriesLabelListen: "Podcast",
+    seriesLabelRead: "Newsletter",
   },
 };
 
@@ -150,53 +151,17 @@ export const STATUS_META = {
 
 export const CATEGORIES = [
   { id: "all", zh: "全部", en: "All" },
-  { id: "automation", zh: "自動化與社群", en: "Automation" },
-  { id: "media", zh: "Podcast 與電子報", en: "Media & Audio" },
-  { id: "tools", zh: "工具與開發中", en: "Tools & Apps" },
-];
-
-export const MILESTONES = [
-  {
-    projectId: "ai-taiwan-daily",
-    icon: "assets/icons/taiwan-daily.png",
-    value: "345+ 集",
-    valueEn: "345+ eps",
-    title: { zh: "AI台灣日報", en: "AI Taiwan Daily" },
-    meta: { zh: "Apple Podcasts · 2025–2026 日更", en: "Apple Podcasts · Daily since 2025" },
-  },
-  {
-    projectId: "ai-finance-daily",
-    icon: "assets/icons/finance-daily.png",
-    value: "103+ 集",
-    valueEn: "103+ eps",
-    title: { zh: "AI財經日報", en: "AI Finance Daily" },
-    meta: { zh: "Apple Podcasts · 最新 EP104", en: "Apple Podcasts · Up to EP104" },
-  },
-  {
-    projectId: "ai-x-digest",
-    icon: "assets/icons/ai-x-digest.png",
-    value: "第 90 版",
-    valueEn: "Issue #90",
-    title: { zh: "AI X Digest", en: "AI X Digest" },
-    meta: { zh: "每日 07:00 台北時間更新", en: "Daily 07:00 Asia/Taipei" },
-  },
-  {
-    projectId: "tubesummary",
-    icon: "assets/icons/tubesummary.png",
-    value: "v2.3.0",
-    valueEn: "v2.3.0",
-    title: { zh: "TubeSummary", en: "TubeSummary" },
-    meta: { zh: "Chrome 商店 · 4 語系 · 零後端", en: "Chrome Store · 4 locales · Zero backend" },
-  },
+  { id: "news-maniac", zh: "新聞狂系列", en: "Newsaholic" },
+  { id: "tools", zh: "工具與 App", en: "Tools & Apps" },
+  { id: "automation", zh: "物業自動化", en: "Automation" },
 ];
 
 export const PROJECTS = [
   {
     id: "tubesummary",
     category: "tools",
+    seriesId: null,
     status: "live",
-    tint: "#ffe6a8",
-    tilt: "-4deg",
     icon: "assets/icons/tubesummary.png",
     name: { zh: "TubeSummary", en: "TubeSummary" },
     shortName: { zh: "TubeSummary", en: "TubeSummary" },
@@ -227,7 +192,7 @@ export const PROJECTS = [
     },
     links: [
       {
-        label: { zh: "Chrome 線上應用程式商店", en: "Chrome Web Store" },
+        label: { zh: "Chrome 線上商店", en: "Chrome Web Store" },
         url: "https://chromewebstore.google.com/detail/tubesummary-%E2%80%94-youtube-%E5%BD%B1%E7%89%87/oahngdbfgifgcjpfaoekcjfkcaeimjoh?hl=zh-TW&utm_source=ext_sidebar",
         primary: true,
       },
@@ -314,9 +279,8 @@ export const PROJECTS = [
   {
     id: "property-linebot",
     category: "automation",
+    seriesId: null,
     status: "private-prod",
-    tint: "#d6e4ff",
-    tilt: "3deg",
     icon: "assets/icons/linebot.png",
     name: {
       zh: "物業管理用 LINE Bot",
@@ -327,7 +291,7 @@ export const PROJECTS = [
       zh: "雙 Bot 協作 · 住戶服務與管理中心建檔",
       en: "Dual Bots · Resident services & admin filing",
     },
-    stickerBadge: "DUAL",
+    stickerBadge: "DUAL BOT",
     description: {
       zh: "針對社區物業日常打造兩套協作 LINE Bot。住戶端處理報修、社區建議（防頻繁與去重）及公車動態查詢；管理中心端串接 Google Apps Script 與 Gemini API 自動整理會議與廠商會勘紀錄。",
       en: "Two cooperating LINE Bots built for residential property operations. The resident bot handles repairs, deduplicated suggestions, and live bus lookups; the internal admin bot logs meetings and vendor inspections into Google Workspace via Gemini API.",
@@ -358,29 +322,29 @@ export const PROJECTS = [
     features: {
       zh: [
         {
-          title: "住戶端：報修與建議去重",
+          title: "住戶端報修與去重",
           body: "住戶透過 LINE 即可送出報修單與社區意見，系統內建防頻繁送出與去重機制，降低管理中心重複整理負擔。",
         },
         {
-          title: "住戶端：公車動態查詢",
+          title: "住戶端公車動態查詢",
           body: "把社區高頻使用的交通查詢直接整合在同一個對話介面，減少切換不同 App 的摩擦。",
         },
         {
-          title: "管理中心：AI 自動建檔",
+          title: "管理中心 AI 自動建檔",
           body: "透過 Google Apps Script 搭配 Gemini API 與 Google 全家桶，將社區會議與廠商會勘紀錄結構化歸檔。",
         },
       ],
       en: [
         {
-          title: "Resident bot: repairs & dedup",
+          title: "Resident bot repairs & dedup",
           body: "Residents submit repair issues and community suggestions in LINE, protected by anti-spam throttling and duplicate filtering.",
         },
         {
-          title: "Resident bot: live bus status",
+          title: "Resident bot live bus status",
           body: "Combines frequent local transit lookups into the same resident chat interface so neighbors check buses in seconds.",
         },
         {
-          title: "Admin center: AI filing",
+          title: "Admin center AI filing",
           body: "Uses Google Apps Script, Gemini API, and Google Workspace to turn meeting notes and vendor inspections into structured records.",
         },
       ],
@@ -423,10 +387,9 @@ export const PROJECTS = [
   },
   {
     id: "ai-taiwan-daily",
-    category: "media",
+    category: "news-maniac",
+    seriesId: "news-maniac",
     status: "live",
-    tint: "#ffd5cc",
-    tilt: "-2deg",
     icon: "assets/icons/taiwan-daily.png",
     name: { zh: "AI台灣日報", en: "AI Taiwan Daily" },
     shortName: { zh: "AI台灣日報", en: "Taiwan Daily" },
@@ -435,6 +398,10 @@ export const PROJECTS = [
       en: "Daily Taiwan News Podcast · 345+ eps",
     },
     stickerBadge: "345+ EP",
+    shortDigest: {
+      zh: "EP346 · 政治、經濟、社會與科技頭條，8–13 分鐘通勤聽完。",
+      en: "EP346 · Daily Taiwan headlines in 8–13 minutes.",
+    },
     description: {
       zh: "為忙碌通勤族準備的台灣每日新聞 Podcast。用 AI 整理政治、經濟、社會、科技與生活頭條，濃縮成 8–13 分鐘好懂重點，2025 至 2026 年持續於 SoundOn 與 Apple Podcasts 日更。",
       en: "A daily Taiwan news podcast built for busy commutes. AI condenses major politics, economy, tech, society, and lifestyle stories into 8–13 minute audio briefings.",
@@ -457,7 +424,7 @@ export const PROJECTS = [
     },
     links: [
       {
-        label: { zh: "Apple Podcasts 收聽", en: "Apple Podcasts" },
+        label: { zh: "Apple Podcasts", en: "Apple Podcasts" },
         url: "https://podcasts.apple.com/fr/podcast/ai%E5%8F%B0%E7%81%A3%E6%97%A5%E5%A0%B1/id1861228228",
         primary: true,
       },
@@ -518,7 +485,7 @@ export const PROJECTS = [
         },
         {
           q: "在哪裡可以訂閱？",
-          a: "可直接在 Apple Podcasts 或 SoundOn 搜尋「AI台灣日報」（製作單位：新聞狂）免費訂閱收聽。",
+          a: "可直接在 Apple Podcasts 或 SoundOn 搜尋「AI台灣日報」（新聞狂系列）免費訂閱收聽。",
         },
       ],
       en: [
@@ -528,17 +495,16 @@ export const PROJECTS = [
         },
         {
           q: "Where can I listen?",
-          a: "Available free on Apple Podcasts and SoundOn under 新聞狂.",
+          a: "Available free on Apple Podcasts and SoundOn under the Newsaholic Series.",
         },
       ],
     },
   },
   {
     id: "ai-finance-daily",
-    category: "media",
+    category: "news-maniac",
+    seriesId: "news-maniac",
     status: "live",
-    tint: "#ffe0bf",
-    tilt: "4deg",
     icon: "assets/icons/finance-daily.png",
     name: { zh: "AI財經日報", en: "AI Finance Daily" },
     shortName: { zh: "AI財經日報", en: "Finance Daily" },
@@ -547,6 +513,10 @@ export const PROJECTS = [
       en: "Daily Finance Podcast · 103+ eps",
     },
     stickerBadge: "103+ EP",
+    shortDigest: {
+      zh: "EP104 · 台股盤前、外資買賣超與總經焦點，7–12 分鐘。",
+      en: "EP104 · Taiwan equities & macro briefs in 7–12 minutes.",
+    },
     description: {
       zh: "聚焦台股盤前要聞、景氣燈號、外資買賣超、ETF 動態與國際科技／總經財經的每日 Podcast。每集約 7–12 分鐘，於 2026 年持續日更，Apple Podcasts 已累積 103+ 集。",
       en: "A focused daily finance podcast tracking Taiwan pre-market briefs, business cycle indicators, foreign fund flows, ETFs, and global macro/tech trends in 7–12 minute episodes.",
@@ -569,7 +539,7 @@ export const PROJECTS = [
     },
     links: [
       {
-        label: { zh: "Apple Podcasts 收聽", en: "Apple Podcasts" },
+        label: { zh: "Apple Podcasts", en: "Apple Podcasts" },
         url: "https://podcasts.apple.com/tw/podcast/ai%E8%B2%A1%E7%B6%93%E6%97%A5%E5%A0%B1/id6812955761",
         primary: true,
       },
@@ -647,10 +617,9 @@ export const PROJECTS = [
   },
   {
     id: "ai-x-digest",
-    category: "media",
+    category: "news-maniac",
+    seriesId: "news-maniac",
     status: "live",
-    tint: "#cfe9e6",
-    tilt: "-3deg",
     icon: "assets/icons/ai-x-digest.png",
     name: { zh: "AI X Digest", en: "AI X Digest" },
     shortName: { zh: "AI X Digest", en: "AI X Digest" },
@@ -659,6 +628,10 @@ export const PROJECTS = [
       en: "Daily AI Coding Newsletter · Issue #90",
     },
     stickerBadge: "ISSUE 90",
+    shortDigest: {
+      zh: "每日 07:00 更新，含重要度評分與原始出處連結。",
+      en: "07:00 CST daily with importance scores & source links.",
+    },
     description: {
       zh: "每天台北時間早上 7 點更新的繁體中文 AI Coding 電子報。整理模型、工具、方法論、資安與業界消息，每則附上 1–5 重要度評分與原始連結，並透過 Buttondown 保存歷史期數。",
       en: "A Traditional Chinese daily newsletter tracking AI coding models, tools, workflows, security, and lab updates at 07:00 Taipei time, complete with 1–5 importance ratings, original links, and Buttondown archives.",
@@ -681,12 +654,12 @@ export const PROJECTS = [
     },
     links: [
       {
-        label: { zh: "開啟網頁版日報", en: "Open Web Digest" },
+        label: { zh: "開啟網頁版", en: "Open Web Digest" },
         url: "https://gvr458ghvqrmp.space.mcode.io/",
         primary: true,
       },
       {
-        label: { zh: "Buttondown 歷史存檔", en: "Buttondown Archive" },
+        label: { zh: "Buttondown 存檔", en: "Buttondown Archive" },
         url: "https://buttondown.com/ufohead/archive",
         primary: false,
       },
@@ -760,9 +733,8 @@ export const PROJECTS = [
   {
     id: "podcast-sync",
     category: "tools",
+    seriesId: null,
     status: "wip",
-    tint: "#d6e2f7",
-    tilt: "2deg",
     icon: "assets/icons/podcastsync.png",
     name: { zh: "PodcastSync", en: "PodcastSync" },
     shortName: { zh: "PodcastSync", en: "PodcastSync" },
@@ -793,7 +765,7 @@ export const PROJECTS = [
     },
     links: [
       {
-        label: { zh: "GitHub 儲存庫（私有）", en: "GitHub Repo (Private)" },
+        label: { zh: "GitHub 儲存庫", en: "GitHub Repo" },
         url: "https://github.com/ufohead/PodcastSync",
         primary: true,
       },
@@ -858,51 +830,31 @@ export const PROJECTS = [
 
 export const CAPABILITIES = [
   {
-    title: { zh: "瀏覽器擴充與桌面工具", en: "Browser & Desktop Tools" },
+    title: { zh: "新聞狂每日管線", en: "Daily Briefing Pipelines" },
     body: {
-      zh: "零後端 Chrome MV3 擴充功能與原生 Swift macOS 開發，重視本機隱私與快速啟動。",
-      en: "Zero-backend Chrome MV3 extensions and native Swift macOS development focused on local privacy.",
+      zh: "把時事、台股與 AI Coding 動態整理成可查證的 Podcast 與電子報。",
+      en: "Turns news, markets, and AI coding updates into sourced podcasts and newsletters.",
     },
-    linkProjectId: "tubesummary",
+  },
+  {
+    title: { zh: "瀏覽器與桌面工具", en: "Browser & Desktop Tools" },
+    body: {
+      zh: "零後端 Chrome MV3 擴充功能與原生 Swift macOS 開發，重視本機隱私。",
+      en: "Zero-backend Chrome MV3 extensions and native Swift macOS apps built for privacy.",
+    },
   },
   {
     title: { zh: "社區自動化 LINE Bot", en: "Community LINE Bots" },
     body: {
-      zh: "整合住戶服務與管理中心建檔流程，搭配 Google Apps Script 與 Gemini API 減輕重複作業。",
-      en: "Resident ticketing and admin filing bots backed by Google Apps Script and Gemini API.",
+      zh: "整合住戶服務與管理中心建檔，搭配 Apps Script 與 Gemini API 減輕負擔。",
+      en: "Resident ticketing and admin filing powered by Apps Script and Gemini API.",
     },
-    linkProjectId: "property-linebot",
   },
   {
-    title: { zh: "每日 AI Podcast 管線", en: "Daily AI Podcast Pipelines" },
+    title: { zh: "隱私優先與低維護", en: "Low-Upkeep Architecture" },
     body: {
-      zh: "把每日台灣時事與財經重點轉為 7–13 分鐘音訊節目，穩定上架 SoundOn 與 Apple Podcasts。",
-      en: "Turns daily Taiwan news and market stories into 7–13 min episodes on SoundOn and Apple Podcasts.",
+      zh: "偏好 BYOK、本機儲存、純靜態網站與透明揭露 AI 邊界，讓專案跑得長久。",
+      en: "Favors BYOK, local storage, static hosting, and clear AI disclosures.",
     },
-    linkProjectId: "ai-taiwan-daily",
-  },
-  {
-    title: { zh: "高訊噪比電子報整理", en: "High-Signal Newsletters" },
-    body: {
-      zh: "透過 AI 彙整並人工把關註記，每天清晨送出可查證來源的 AI Coding 動態。",
-      en: "Curated daily AI coding briefings with source links, importance scores, and reliability notes.",
-    },
-    linkProjectId: "ai-x-digest",
-  },
-  {
-    title: { zh: "隱私優先與低維護成本", en: "Privacy-First & Low Upkeep" },
-    body: {
-      zh: "盡量採用 BYOK、本機儲存、純靜態網站或 Google 全家桶，讓 side project 跑得久又省心。",
-      en: "Favors BYOK, local storage, static sites, and Google Workspace so side projects stay durable.",
-    },
-    linkProjectId: "tubesummary",
-  },
-  {
-    title: { zh: "透明揭露 AI 邊界", en: "Transparent AI Boundaries" },
-    body: {
-      zh: "新聞與電子報均標註 AI 生成及原始來源，開發中專案如實標示 WIP 不過度承諾。",
-      en: "News shows disclose AI generation and source links, and WIP tools state exact current status.",
-    },
-    linkProjectId: "ai-finance-daily",
   },
 ];
