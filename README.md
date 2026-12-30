@@ -1,4 +1,4 @@
-# ufohead Projects (`ufohead.github.io`)
+# ufohead's Projects (`ufohead.github.io`)
 
 日常的小痛點 轉化為 順手的小工具。
 
@@ -14,7 +14,7 @@ Sheng-Wen Tseng (`ufohead`) 的 side projects 作品牆，採用模組化 Bento 
 ### 工具與自動化
 - **TubeSummary** — Chrome 擴充功能（YouTube AI 摘要與 Grid View 2.0）
 - **物業管理用 LINE Bot** — 住戶端與管理中心端雙 Bot 協作（私有部署）
-- **PodcastSync** — macOS 原生 App（Swift，開發中）
+- **PodcastSync** — macOS 原生 App（Swift，開發中，支援同步到 Shokz 游泳用耳機）
 
 ## 檔案結構
 

@@ -1,5 +1,5 @@
 export const SITE = {
-  brand: "ufohead Projects",
+  brand: "ufohead's Projects",
   owner: "Sheng-Wen Tseng (ufohead)",
   location: { zh: "台北，台灣", en: "Taipei, Taiwan" },
   githubUrl: "https://github.com/ufohead",
@@ -74,7 +74,7 @@ export const UI_COPY = {
     linebotResidentLabel: "住戶端",
     linebotResidentText: "線上報修、防頻繁與去重建議、周邊公車動態查詢",
     linebotAdminLabel: "管理中心",
-    linebotAdminText: "Google Apps Script + Gemini API 自動建檔會議與廠商會勘",
+    linebotAdminText: "會議/會勘紀錄與公告自動化、分責修繕處理系統、住戶私訊系統",
     listenShort: "收聽 ↗",
     readShort: "閱讀 ↗",
     subscribeShort: "訂閱 ↗",
@@ -126,7 +126,7 @@ export const UI_COPY = {
     linebotResidentLabel: "Resident",
     linebotResidentText: "Repair tickets, deduplicated suggestions, live gate bus arrivals",
     linebotAdminLabel: "Admin",
-    linebotAdminText: "Google Apps Script + Gemini API auto-filing for meetings & vendors",
+    linebotAdminText: "Automated meeting/inspection logs & notices, responsibility-split repairs, and direct resident messaging",
     listenShort: "Listen ↗",
     readShort: "Read ↗",
     subscribeShort: "Subscribe ↗",
@@ -297,19 +297,19 @@ export const PROJECTS = [
     },
     stickerBadge: "DUAL BOT",
     description: {
-      zh: "針對社區物業日常打造兩套協作 LINE Bot。住戶端處理報修、社區建議（防頻繁與去重）及公車動態查詢；管理中心端串接 Google Apps Script 與 Gemini API 自動整理會議與廠商會勘紀錄。",
-      en: "Two cooperating LINE Bots built for residential property operations. The resident bot handles repairs, deduplicated suggestions, and live bus lookups; the internal admin bot logs meetings and vendor inspections into Google Workspace via Gemini API.",
+      zh: "針對社區物業日常打造兩套協作 LINE Bot。住戶端處理報修、社區建議（防頻繁與去重）及公車動態查詢；管理中心端整合會議/會勘紀錄與公告自動化、分責修繕處理系統與住戶私訊系統。",
+      en: "Two cooperating LINE Bots built for residential property operations. The resident bot handles repairs, deduplicated suggestions, and live bus lookups; the internal admin bot provides automated meeting/inspection logs & notices, responsibility-split repair handling, and direct resident messaging.",
     },
     bullets: {
       zh: [
         "住戶端 Bot（community-linebot）：線上報修、社區建議回報，並內建防頻繁送出與重複內容去重機制",
         "即時生活查詢：整合社區周邊公車動態查詢，住戶在 LINE 內就能直接看進站資訊",
-        "管理中心端 Bot（community-linebot-internal）：串接 Google Apps Script + Gemini API + Google 全家桶自動建檔會議與廠商會勘",
+        "管理中心端 Bot（community-linebot-internal）：會議/會勘紀錄與公告自動化、分責修繕處理系統、住戶私訊系統",
       ],
       en: [
         "Resident bot (community-linebot): repair tickets, suggestion intake with rate-limiting and deduplication",
         "Everyday transit info: live bus arrival lookup right inside LINE",
-        "Admin center bot (community-linebot-internal): Google Apps Script + Gemini API + Google Workspace filing for meetings and vendor inspections",
+        "Admin center bot (community-linebot-internal): automated meeting/inspection logs & notices, responsibility-split repairs, and direct resident messaging",
       ],
     },
     platformTags: {
@@ -334,8 +334,8 @@ export const PROJECTS = [
           body: "把社區高頻使用的交通查詢直接整合在同一個對話介面，減少切換不同 App 的摩擦。",
         },
         {
-          title: "管理中心 AI 自動建檔",
-          body: "透過 Google Apps Script 搭配 Gemini API 與 Google 全家桶，將社區會議與廠商會勘紀錄結構化歸檔。",
+          title: "管理中心自動化與私訊",
+          body: "整合會議/會勘紀錄與公告自動化、分責修繕處理系統與住戶私訊系統，串接 Google Apps Script 與 Gemini API。",
         },
       ],
       en: [
@@ -348,8 +348,8 @@ export const PROJECTS = [
           body: "Combines frequent local transit lookups into the same resident chat interface so neighbors check buses in seconds.",
         },
         {
-          title: "Admin center AI filing",
-          body: "Uses Google Apps Script, Gemini API, and Google Workspace to turn meeting notes and vendor inspections into structured records.",
+          title: "Admin automation & messaging",
+          body: "Combines automated meeting/inspection logs & notices, responsibility-split repair routing, and direct resident messaging via Apps Script and Gemini API.",
         },
       ],
     },
@@ -754,24 +754,24 @@ export const PROJECTS = [
     },
     stickerBadge: "WIP",
     description: {
-      zh: "使用 Swift 開發中的 macOS 原生應用程式，目標是整理與同步日常 Podcast 相關工作流。目前仍在開發階段，GitHub 儲存庫暫為私有狀態。",
-      en: "A native macOS application written in Swift currently under development to help organize and sync Podcast workflows. The repository is currently private while in progress.",
+      zh: "使用 Swift 開發中的 macOS 原生應用程式，可將 Podcast 節目同步到 Shokz 游泳用耳機離線收聽。目前仍在開發階段，GitHub 儲存庫暫為私有狀態。",
+      en: "A native macOS app written in Swift under development that syncs Podcast episodes to Shokz swimming headphones for offline listening. The repository is currently private while in progress.",
     },
     bullets: {
       zh: [
+        "支援將 Podcast 節目同步至 Shokz 游泳用耳機，方便運動與游泳時離線收聽",
         "macOS 原生介面與 Swift 開發，聚焦輕量、本機優先的桌面工作流",
-        "與自身兩檔每日 Podcast 製作／收聽需求並行的開發中工具",
         "目前儲存庫為私有（ufohead/PodcastSync），待版本穩定後陸續整理公開進度",
       ],
       en: [
+        "Syncs Podcast episodes to Shokz swimming headphones for offline listening during workouts",
         "Built natively for macOS in Swift with a focus on lightweight desktop ergonomics",
-        "Developed alongside my own daily podcast listening and publishing routines",
         "Currently tracked in a private repo (ufohead/PodcastSync) while core features mature",
       ],
     },
     platformTags: {
-      zh: ["macOS", "Swift", "開發中"],
-      en: ["macOS", "Swift", "WIP"],
+      zh: ["macOS", "Swift", "Shokz", "開發中"],
+      en: ["macOS", "Swift", "Shokz", "WIP"],
     },
     links: [
       {
@@ -783,12 +783,12 @@ export const PROJECTS = [
     features: {
       zh: [
         {
-          title: "原生 Swift 開發",
-          body: "採用 Apple 平台原生語言 Swift 打造 macOS 應用，追求低資源佔用與系統一致操作感。",
+          title: "同步至 Shokz 游泳耳機",
+          body: "把日常追蹤的 Podcast 節目快速同步到 Shokz 游泳用耳機，免帶手機也能離線收聽。",
         },
         {
-          title: "聚焦實際收聽工作流",
-          body: "從日常大量收聽與管理 Podcast 節目的需求出發，優先把核心同步流程做穩。",
+          title: "原生 Swift 開發",
+          body: "採用 Apple 平台原生語言 Swift 打造 macOS 應用，追求低資源佔用與系統一致操作感。",
         },
         {
           title: "迭代開發中",
@@ -797,12 +797,12 @@ export const PROJECTS = [
       ],
       en: [
         {
-          title: "Native Swift build",
-          body: "Written in Swift for macOS to keep resource usage low and controls native.",
+          title: "Sync to Shokz headphones",
+          body: "Transfers followed Podcast episodes to Shokz swimming headphones for phone-free offline listening.",
         },
         {
-          title: "Built around real routines",
-          body: "Starts from personal daily podcast workflows, keeping scope tight until sync is solid.",
+          title: "Native Swift build",
+          body: "Written in Swift for macOS to keep resource usage low and controls native.",
         },
         {
           title: "Active iteration",
