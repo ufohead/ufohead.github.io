@@ -1,10 +1,31 @@
+import { NEWS_STATS } from "./news-stats.js";
+
+const twStats = NEWS_STATS.shows["ai-taiwan-daily"];
+const finStats = NEWS_STATS.shows["ai-finance-daily"];
+const digestStats = NEWS_STATS.shows["ai-x-digest"];
+const totalPodcastEpisodes = twStats.episodeCount + finStats.episodeCount;
+const digestEditionZh = digestStats.editionNumber
+  ? `第 ${digestStats.editionNumber} 版`
+  : digestStats.latestDateLabel;
+const digestEditionEn = digestStats.editionNumber
+  ? `Issue #${digestStats.editionNumber}`
+  : digestStats.latestDateLabel;
+
+function formatPodcastEpisodeZh(ep) {
+  return ep.durationMinutes ? `${ep.title} · ${ep.durationMinutes} 分鐘` : ep.title;
+}
+
+function formatPodcastEpisodeEn(ep) {
+  return ep.durationMinutes ? `${ep.title} · ${ep.durationMinutes} min` : ep.title;
+}
+
 export const SITE = {
   brand: "ufohead's Projects",
   owner: "Sheng-Wen Tseng (ufohead)",
   location: { zh: "台北，台灣", en: "Taipei, Taiwan" },
   githubUrl: "https://github.com/ufohead",
   email: "ufohead@gmail.com",
-  updated: "2026-12-30",
+  updated: NEWS_STATS.updatedAt,
 };
 
 export const SERIES = {
@@ -21,8 +42,8 @@ export const SERIES = {
       en: "All editions disclose AI-assisted curation and point back to original public reporting.",
     },
     aggregateStats: {
-      zh: "Podcast 448+ 集 · 電子報第 90 版",
-      en: "448+ Podcast eps · Issue #90",
+      zh: `Podcast ${totalPodcastEpisodes} 集 · 電子報${digestEditionZh}`,
+      en: `${totalPodcastEpisodes} Podcast eps · ${digestEditionEn}`,
     },
     memberIds: ["ai-taiwan-daily", "ai-finance-daily", "ai-x-digest"],
   },
@@ -398,27 +419,27 @@ export const PROJECTS = [
     name: { zh: "AI台灣日報", en: "AI Taiwan Daily" },
     shortName: { zh: "AI台灣日報", en: "Taiwan Daily" },
     subtitle: {
-      zh: "每日台灣新聞 Podcast · 345+ 集",
-      en: "Daily Taiwan News Podcast · 345+ eps",
+      zh: `每日台灣新聞 Podcast · 共 ${twStats.episodeCount} 集`,
+      en: `Daily Taiwan News Podcast · ${twStats.episodeCount} eps`,
     },
-    stickerBadge: "345+ EP",
+    stickerBadge: twStats.latestBadge,
     shortDigest: {
-      zh: "EP346 · 台灣時事、政策與科技頭條，8–13 分鐘。",
-      en: "EP346 · Daily Taiwan headlines in 8–13 minutes.",
+      zh: `${twStats.latestBadge} · ${twStats.latestShortTopic}`,
+      en: `${twStats.latestBadge} · ${twStats.latestShortTopic}`,
     },
     description: {
-      zh: "為忙碌通勤族準備的台灣每日新聞 Podcast。用 AI 整理政治、經濟、社會、科技與生活頭條，濃縮成 8–13 分鐘好懂重點，2025 至 2026 年持續於 SoundOn 與 Apple Podcasts 日更。",
-      en: "A daily Taiwan news podcast built for busy commutes. AI condenses major politics, economy, tech, society, and lifestyle stories into 8–13 minute audio briefings.",
+      zh: `為忙碌通勤族準備的台灣每日新聞 Podcast。用 AI 整理政治、經濟、社會、科技與生活頭條，濃縮成約 7–13 分鐘好懂重點，目前已累計 ${twStats.episodeCount} 集（最新 ${twStats.latestBadge}），持續於 SoundOn 與 Apple Podcasts 日更。`,
+      en: `A daily Taiwan news podcast built for busy commutes. AI condenses major politics, economy, tech, society, and lifestyle stories into concise audio briefings (${twStats.episodeCount} episodes, latest ${twStats.latestBadge}).`,
     },
     bullets: {
       zh: [
         "涵蓋政治、經濟、社會、科技與生活時事，每天濃縮成清楚好懂的音訊摘要",
-        "2025–2026 穩定日更，Apple Podcasts 累計 345+ 集（每集約 8–13 分鐘）",
+        `2025–2026 穩定日更，SoundOn RSS 累計 ${twStats.episodeCount} 集（最新 ${twStats.latestBadge}）`,
         "SoundOn 託管並同步上架 Apple Podcasts，節目清楚揭露 AI 生成與來源查證提醒",
       ],
       en: [
         "Covers politics, economy, society, tech, and daily affairs in concise audio summaries",
-        "Publishing daily across 2025–2026 with 345+ episodes on Apple Podcasts (8–13 min each)",
+        `Publishing daily across 2025–2026 with ${twStats.episodeCount} episodes on SoundOn RSS (latest ${twStats.latestBadge})`,
         "Hosted on SoundOn and syndicated to Apple Podcasts with clear AI-generation disclosure",
       ],
     },
@@ -469,16 +490,8 @@ export const PROJECTS = [
       ],
     },
     highlights: {
-      zh: [
-        "AI台灣日報 EP346 [科技股回彈帶動台指期夜盤站上3萬6千點] · 11 分鐘",
-        "AI台灣日報 EP345 [美國總統稱G20將討論貿易、戰爭與和平，並與習近平談AI] · 11 分鐘",
-        "AI台灣日報 EP344 [美中G20會晤前夕AI對話陷停滯] · 8 分鐘",
-      ],
-      en: [
-        "EP346: Tech rebound lifts Taiwan index futures night session above 36,000 · 11 min",
-        "EP345: G20 preview covering trade, peace talks, and US-China AI dialogue · 11 min",
-        "EP344: AI dialogue stalls ahead of US-China G20 meeting · 8 min",
-      ],
+      zh: twStats.recentEpisodes.map(formatPodcastEpisodeZh),
+      en: twStats.recentEpisodes.map(formatPodcastEpisodeEn),
     },
     stack: ["AI News Summarization", "Google Search Public Sources", "TTS Audio Pipeline", "SoundOn", "Apple Podcasts"],
     faq: {
@@ -513,27 +526,27 @@ export const PROJECTS = [
     name: { zh: "AI財經日報", en: "AI Finance Daily" },
     shortName: { zh: "AI財經日報", en: "Finance Daily" },
     subtitle: {
-      zh: "每日台股與總經 Podcast · 103+ 集",
-      en: "Daily Finance Podcast · 103+ eps",
+      zh: `每日台股與總經 Podcast · 共 ${finStats.episodeCount} 集`,
+      en: `Daily Finance Podcast · ${finStats.episodeCount} eps`,
     },
-    stickerBadge: "103+ EP",
+    stickerBadge: finStats.latestBadge,
     shortDigest: {
-      zh: "EP104 · 台股盤前、外資買賣超與總經焦點，7–12 分鐘。",
-      en: "EP104 · Taiwan equities & macro briefs in 7–12 minutes.",
+      zh: `${finStats.latestBadge} · ${finStats.latestShortTopic}`,
+      en: `${finStats.latestBadge} · ${finStats.latestShortTopic}`,
     },
     description: {
-      zh: "聚焦台股盤前要聞、景氣燈號、外資買賣超、ETF 動態與國際科技／總經財經的每日 Podcast。每集約 7–12 分鐘，於 2026 年持續日更，Apple Podcasts 已累積 103+ 集。",
-      en: "A focused daily finance podcast tracking Taiwan pre-market briefs, business cycle indicators, foreign fund flows, ETFs, and global macro/tech trends in 7–12 minute episodes.",
+      zh: `聚焦台股盤前要聞、景氣燈號、外資買賣超、ETF 動態與國際科技／總經財經的每日 Podcast。每集約 7–12 分鐘，於 2026 年持續日更，目前已累計 ${finStats.episodeCount} 集（最新 ${finStats.latestBadge}）。`,
+      en: `A focused daily finance podcast tracking Taiwan pre-market briefs, business cycle indicators, foreign fund flows, ETFs, and global macro/tech trends (${finStats.episodeCount} episodes, latest ${finStats.latestBadge}).`,
     },
     bullets: {
       zh: [
         "鎖定台股盤前要聞、外資買賣超、ETF 調整與半導體／AI 供應鏈焦點",
-        "2026 年持續日更，Apple Podcasts 累計 103+ 集（已播至 EP104，每集約 7–12 分鐘）",
+        `2026 年持續日更，SoundOn RSS 累計 ${finStats.episodeCount} 集（最新 ${finStats.latestBadge}）`,
         "由 SoundOn 託管同步 Apple Podcasts，標示 AI 生成並提醒投資人對照原始來源",
       ],
       en: [
         "Focuses on Taiwan pre-market briefs, foreign flows, ETF changes, and semiconductor/AI supply chains",
-        "Daily updates throughout 2026 with 103+ episodes on Apple Podcasts (latest EP104, 7–12 min each)",
+        `Daily updates throughout 2026 with ${finStats.episodeCount} episodes on SoundOn RSS (latest ${finStats.latestBadge})`,
         "Hosted on SoundOn and Apple Podcasts with explicit AI-generation disclosure",
       ],
     },
@@ -584,16 +597,8 @@ export const PROJECTS = [
       ],
     },
     highlights: {
-      zh: [
-        "AI財經日報 EP104 [台股盤前要聞：凱基金廢止現增案、台股封關倒數，外資連續四日買超] · 12 分鐘",
-        "AI財經日報 EP103 [台股景氣燈號連續 12 個月亮紅燈，00929 換血聚焦半導體] · 7 分鐘",
-        "AI財經日報 EP102 [外資續買253億元連2買、技嘉董座談明年成長] · 7 分鐘",
-      ],
-      en: [
-        "EP104: Pre-market brief, year-end countdown, and 4th straight day of foreign buying · 12 min",
-        "EP103: Taiwan cycle indicator flashes red for 12th straight month; 00929 rebalances toward semis · 7 min",
-        "EP102: Foreign net buying hits NT$25.3B; Gigabyte outlook commentary · 7 min",
-      ],
+      zh: finStats.recentEpisodes.map(formatPodcastEpisodeZh),
+      en: finStats.recentEpisodes.map(formatPodcastEpisodeEn),
     },
     stack: ["AI Finance Briefing", "Google Search Public Sources", "TTS Audio Pipeline", "SoundOn", "Apple Podcasts"],
     faq: {
@@ -628,17 +633,17 @@ export const PROJECTS = [
     name: { zh: "AI X Digest", en: "AI X Digest" },
     shortName: { zh: "AI X Digest", en: "AI X Digest" },
     subtitle: {
-      zh: "每日 AI Coding 動態電子報 · 第 90 版",
-      en: "Daily AI Coding Newsletter · Issue #90",
+      zh: `每日 AI Coding 動態電子報 · ${digestEditionZh}`,
+      en: `Daily AI Coding Newsletter · ${digestEditionEn}`,
     },
-    stickerBadge: "ISSUE 90",
+    stickerBadge: digestStats.editionBadge,
     shortDigest: {
-      zh: "每日 07:00 更新，含重要度評分與原始出處連結。",
-      en: "07:00 CST daily with importance scores & source links.",
+      zh: `${digestStats.latestDateLabel} · ${digestStats.latestShortTopic}`,
+      en: `${digestStats.latestDateLabel} · ${digestStats.latestShortTopic}`,
     },
     description: {
-      zh: "每天台北時間早上 7 點更新的繁體中文 AI Coding 電子報。整理模型、工具、方法論、資安與業界消息，每則附上 1–5 重要度評分與原始連結，並透過 Buttondown 保存歷史期數。",
-      en: "A Traditional Chinese daily newsletter tracking AI coding models, tools, workflows, security, and lab updates at 07:00 Taipei time, complete with 1–5 importance ratings, original links, and Buttondown archives.",
+      zh: `每天台北時間早上 7 點更新的繁體中文 AI Coding 電子報（最新 ${digestEditionZh}）。整理模型、工具、方法論、資安與業界消息，每則附上 1–5 重要度評分與原始連結，並透過 Buttondown 保存歷史期數。`,
+      en: `A Traditional Chinese daily newsletter (${digestEditionEn}) tracking AI coding models, tools, workflows, security, and lab updates at 07:00 Taipei time, complete with 1–5 importance ratings, original links, and Buttondown archives.`,
     },
     bullets: {
       zh: [
@@ -706,14 +711,16 @@ export const PROJECTS = [
     },
     highlights: {
       zh: [
-        "第 90 版於 2026 年 12 月 30 日更新，含 7 則今日新消息、4 則舊聞更新與 3 則大神動態。",
-        "網頁版預設深色閱讀並附「陽光模式」淺色切換，適合清晨或夜間閱讀。",
-        "Buttondown 歷史存檔已公開 12/18–12/24 等多期每日精選。",
+        ...(digestStats.webUpdatedLabel
+          ? [`網頁版最新為${digestEditionZh}（${digestStats.webUpdatedLabel}），含雙色閱讀主題。`]
+          : []),
+        ...digestStats.recentIssues.map((issue) => issue.title),
       ],
       en: [
-        "Issue #90 updated Dec 30, 2026 with 7 new items, 4 follow-up updates, and 3 key-figure notes.",
-        "Web edition includes both dark mode and a light-mode toggle.",
-        "Buttondown hosts searchable past issues for email subscribers.",
+        ...(digestStats.webUpdatedLabel
+          ? [`Web edition at ${digestEditionEn} (${digestStats.webUpdatedLabel}) with light/dark toggle.`]
+          : []),
+        ...digestStats.recentIssues.map((issue) => issue.title),
       ],
     },
     stack: ["Automated Research", "Web Search Curation", "Static Web Edition", "Buttondown", "Daily 07:00 CST"],
