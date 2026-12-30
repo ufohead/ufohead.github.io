@@ -15,6 +15,7 @@ const state = {
   category: "all",
   routeProjectId: readProjectIdFromHash(),
   lastHomeScrollY: 0,
+  hasPlayedMatIntro: false,
 };
 
 function readInitialLang() {
@@ -429,6 +430,9 @@ function renderHome() {
     ? `${SITE.brand} — AI Side Projects 作品集`
     : `${SITE.brand} — AI Side Projects Portfolio`;
 
+  const matClass = state.hasPlayedMatIntro ? "mat mat-settled" : "mat";
+  state.hasPlayedMatIntro = true;
+
   return `
     <div class="container">
       <section class="hero" aria-labelledby="hero-title">
@@ -450,7 +454,7 @@ function renderHome() {
           </div>
         </div>
 
-        <aside class="mat" aria-label="${isZh ? "作品貼紙板" : "Project sticker cutting mat"}">
+        <aside class="${matClass}" aria-label="${isZh ? "作品貼紙板" : "Project sticker cutting mat"}">
           <div class="mat-grid">
             ${PROJECTS.map(
               (p, i) => `
