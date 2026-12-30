@@ -399,7 +399,7 @@ export const PROJECTS = [
     },
     stickerBadge: "345+ EP",
     shortDigest: {
-      zh: "EP346 · 政治、經濟、社會與科技頭條，8–13 分鐘通勤聽完。",
+      zh: "EP346 · 台灣時事、政策與科技頭條，8–13 分鐘。",
       en: "EP346 · Daily Taiwan headlines in 8–13 minutes.",
     },
     description: {
