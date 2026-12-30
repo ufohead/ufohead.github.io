@@ -1,21 +1,20 @@
 import {
   SITE,
+  SERIES,
   UI_COPY,
   STATUS_META,
   CATEGORIES,
-  MILESTONES,
   PROJECTS,
   CAPABILITIES,
 } from "./data/projects.js";
 
-const STORAGE_LANG_KEY = "ufohead_portfolio_lang";
+const STORAGE_LANG_KEY = "ufohead_projects_lang";
 
 const state = {
   lang: readInitialLang(),
   category: "all",
   routeProjectId: readProjectIdFromHash(),
   lastHomeScrollY: 0,
-  hasPlayedMatIntro: false,
 };
 
 function readInitialLang() {
@@ -25,7 +24,7 @@ function readInitialLang() {
     const saved = window.localStorage.getItem(STORAGE_LANG_KEY);
     if (saved === "en" || saved === "zh") return saved;
   } catch {
-    // Ignore storage access errors in restricted preview sandboxes.
+    // Ignore storage errors inside restricted preview sandboxes.
   }
   return "zh";
 }
@@ -42,8 +41,7 @@ function readProjectIdFromHash() {
   const hash = window.location.hash || "";
   const match = hash.match(/^#project\/([a-z0-9-]+)$/);
   if (!match) return null;
-  const exists = PROJECTS.some((p) => p.id === match[1]);
-  return exists ? match[1] : null;
+  return PROJECTS.some((p) => p.id === match[1]) ? match[1] : null;
 }
 
 function esc(value) {
@@ -74,36 +72,40 @@ function getProject(id) {
   return PROJECTS.find((p) => p.id === id) || null;
 }
 
-function renderStatusBadge(statusKey) {
-  const meta = STATUS_META[statusKey] || STATUS_META.live;
-  return `<span class="status-badge ${esc(meta.className)}">${esc(t(meta))}</span>`;
+function getCategoryLabel(categoryId) {
+  const found = CATEGORIES.find((c) => c.id === categoryId);
+  return found ? t(found) : categoryId;
 }
 
-function renderExternalLink(link, sizeClass = "") {
+function renderStatusDot(statusKey, dark = false) {
+  const meta = STATUS_META[statusKey] || STATUS_META.live;
+  const cls = dark && statusKey === "wip" ? "status-wip-dark" : meta.className;
+  return `<span class="status-dot ${esc(cls)}">${esc(t(meta))}</span>`;
+}
+
+function renderExternalLink(link, variantClass = "") {
   const isMail = String(link.url || "").startsWith("mailto:");
   const targetAttr = isMail ? "" : ` target="_blank" rel="noopener noreferrer"`;
-  const btnClass = link.primary ? "btn btn-primary" : "btn";
-  const cls = sizeClass ? `${btnClass} ${sizeClass}` : btnClass;
+  const baseClass = variantClass || (link.primary ? "btn btn-primary" : "btn");
   const arrow = isMail ? "✉" : "↗";
-  return `<a class="${cls}" href="${safeHref(link.url)}"${targetAttr}>${esc(t(link.label))} <span aria-hidden="true">${arrow}</span></a>`;
+  return `<a class="${baseClass}" href="${safeHref(link.url)}"${targetAttr}>${esc(t(link.label))} <span aria-hidden="true">${arrow}</span></a>`;
 }
 
 function renderHeader() {
   const copy = UI_COPY[state.lang];
-  const header = document.getElementById("site-header");
   const isZh = state.lang === "zh";
+  const header = document.getElementById("site-header");
 
   header.innerHTML = `
-    <div class="container header-inner">
+    <div class="container topbar-inner">
       <a class="brand" href="#top" data-action="go-home" aria-label="${esc(SITE.brand)}">
-        <span class="brand-mark" aria-hidden="true">AI</span>
+        <span class="brand-mark" aria-hidden="true">U</span>
         <span>${esc(SITE.brand)}</span>
       </a>
-      <div class="header-right">
+      <div class="topbar-right">
         <nav class="site-nav" aria-label="${isZh ? "主導覽" : "Primary navigation"}">
-          <a href="#featured" data-section="featured">${esc(copy.navFeatured)}</a>
-          <a href="#projects" data-section="projects">${esc(copy.navAll)}</a>
-          <a href="#building" data-section="building">${esc(copy.navBuilding)}</a>
+          <a href="#top" data-section="bento-wall">${esc(copy.navWall)}</a>
+          <a href="#projects" data-section="projects">${esc(copy.navCatalog)}</a>
           <a href="#about" data-section="about">${esc(copy.navAbout)}</a>
         </nav>
         <div class="lang-switch" role="group" aria-label="Language switcher">
@@ -130,259 +132,54 @@ function renderFooter() {
   `;
 }
 
-function renderPreviewStage(key) {
-  const isZh = state.lang === "zh";
-
-  if (key === "tubesummary") {
-    return `
-      <div class="preview-stage" aria-hidden="true">
-        <div class="preview-card">
-          <div class="preview-bar">
-            <span>HOVER PREVIEW</span>
-            <span class="preview-chip preview-chip-hi">v2.3.0</span>
-          </div>
-          <div class="preview-scores">
-            <span class="preview-chip preview-chip-ok">${isZh ? "實用 9/10" : "Utility 9/10"}</span>
-            <span class="preview-chip">${isZh ? "娛樂 6/10" : "Fun 6/10"}</span>
-          </div>
-          <p class="preview-muted">${isZh ? "3 秒串流摘要、標題黨警示、章節時間軸與 4 輪上下文追問。" : "3s hover summary, clickbait guard, chapters, and 4-turn Q&amp;A."}</p>
-          <div class="stack-pills">
-            <span class="preview-chip">8 APIs</span>
-            <span class="preview-chip">Ollama</span>
-            <span class="preview-chip">${isZh ? "免 Key" : "Keyless"}</span>
-          </div>
-        </div>
-        <div class="preview-card preview-card-offset">
-          <div class="preview-bar">
-            <span>GRID VIEW 2.0</span>
-            <span class="preview-chip">${isZh ? "零 AI 消耗" : "0 API"}</span>
-          </div>
-          <div class="preview-grid-2x2">
-            <div class="preview-grid-cell" style="background:#ffe6a8;">1×2</div>
-            <div class="preview-grid-cell" style="background:#d6e4ff;">2×2</div>
-            <div class="preview-grid-cell" style="background:#cfe9e6;">1+3</div>
-            <div class="preview-grid-cell" style="background:#ffd5cc;">4×4</div>
-          </div>
-          <p class="preview-muted">${isZh ? "拖曳零重載換位 · 單格放大 (Z) · 輪巡省電模式。" : "Drag-swap without reload · Z zoom focus · Patrol mode."}</p>
-        </div>
-      </div>
-    `;
-  }
-
-  if (key === "property-linebot") {
-    return `
-      <div class="preview-stage" aria-hidden="true">
-        <div class="preview-card">
-          <div class="preview-bar">
-            <span>${isZh ? "住戶端 Bot" : "Resident Bot"}</span>
-            <span class="preview-chip preview-chip-ok">LINE</span>
-          </div>
-          <div class="chat-bubble chat-user">${isZh ? "B2 梯廳燈管閃爍，想報修。" : "B2 elevator lobby light is flickering."}</div>
-          <div class="chat-bubble chat-bot">${isZh ? "已檢查無重複單號，完成報修登記並通知物業。" : "Deduplicated &amp; logged. Property office notified."}</div>
-          <div class="chat-bubble chat-user">${isZh ? "查社區門口公車" : "Next bus at gate?"}</div>
-        </div>
-        <div class="preview-card preview-card-offset">
-          <div class="preview-bar">
-            <span>${isZh ? "管理中心端" : "Admin Bot"}</span>
-            <span class="preview-chip preview-chip-hi">Gemini</span>
-          </div>
-          <div class="chat-bubble chat-user">${isZh ? "上傳廠商電梯會勘紀錄" : "Upload vendor inspection notes"}</div>
-          <div class="chat-bubble chat-admin">${isZh ? "GAS + Gemini 已結構化摘要並歸檔至 Google 全家桶。" : "Parsed by Gemini via Apps Script and filed to Google Workspace."}</div>
-        </div>
-      </div>
-    `;
-  }
-
-  if (key === "podcasts") {
-    return `
-      <div class="preview-stage" aria-hidden="true">
-        <div class="preview-card">
-          <div class="podcast-ep-row">
-            <img class="icon-squircle" src="assets/icons/taiwan-daily.png" alt="" width="42" height="42" />
-            <div>
-              <div style="font-weight:700;font-size:0.86rem;">AI台灣日報</div>
-              <div class="preview-muted">345+ eps · 8–13 min</div>
-            </div>
-          </div>
-          <p style="font-size:0.8rem;font-weight:600;">EP346 [科技股回彈帶動台指期夜盤站上3萬6千點]</p>
-          <div class="waveform">
-            <span style="height:40%;"></span><span style="height:85%;"></span><span style="height:60%;"></span>
-            <span style="height:100%;"></span><span style="height:48%;"></span><span style="height:78%;"></span>
-            <span style="height:54%;"></span><span style="height:90%;"></span><span style="height:35%;"></span>
-            <span style="height:70%;"></span><span style="height:45%;"></span>
-          </div>
-        </div>
-        <div class="preview-card preview-card-offset">
-          <div class="podcast-ep-row">
-            <img class="icon-squircle" src="assets/icons/finance-daily.png" alt="" width="42" height="42" />
-            <div>
-              <div style="font-weight:700;font-size:0.86rem;">AI財經日報</div>
-              <div class="preview-muted">103+ eps · 7–12 min</div>
-            </div>
-          </div>
-          <p style="font-size:0.8rem;font-weight:600;">EP104 [台股盤前要聞：外資連續四日買超]</p>
-          <div class="waveform">
-            <span style="height:65%;"></span><span style="height:40%;"></span><span style="height:95%;"></span>
-            <span style="height:72%;"></span><span style="height:100%;"></span><span style="height:44%;"></span>
-            <span style="height:80%;"></span><span style="height:58%;"></span><span style="height:90%;"></span>
-            <span style="height:42%;"></span><span style="height:62%;"></span>
-          </div>
-        </div>
-      </div>
-    `;
-  }
-
-  return `
-    <div class="preview-stage" aria-hidden="true">
-      <div class="preview-card preview-card-dark">
-        <div class="preview-bar">
-          <span>AI X Digest</span>
-          <span class="preview-chip preview-chip-hi">${isZh ? "第 90 版" : "#90"}</span>
-        </div>
-        <div class="digest-item">
-          <span class="digest-score">5 / 5 · ${isZh ? "資安 / Agent" : "Security"}</span>
-          <span class="digest-title">${isZh ? "今日三件事：模型程式碼與 Agent 權限邊界" : "Top 3: Agent permissions and code safety"}</span>
-        </div>
-        <div class="digest-item">
-          <span class="digest-score">4 / 5 · ${isZh ? "模型與工具" : "Models"}</span>
-          <span class="digest-title">${isZh ? "7 今日新消息 · 4 舊聞更新 · 3 大神動態" : "7 new items · 4 follow-ups · 3 key voices"}</span>
-        </div>
-      </div>
-      <div class="preview-card preview-card-offset">
-        <div class="preview-bar">
-          <span>07:00 CST</span>
-          <span class="preview-chip">Buttondown</span>
-        </div>
-        <p class="preview-muted">${isZh ? "每天早上寄出當日精選版，每則皆附原始連結與廠商自報註記。" : "Sent daily at 07:00 Taipei time with direct source links and caveats."}</p>
-        <div class="stack-pills">
-          <span class="preview-chip">${isZh ? "可查證" : "Sourced"}</span>
-          <span class="preview-chip">${isZh ? "雙色主題" : "Light/Dark"}</span>
-        </div>
-      </div>
-    </div>
-  `;
-}
-
-function renderFeaturedSection() {
+function renderNewsSeriesCard() {
   const copy = UI_COPY[state.lang];
-  const tube = getProject("tubesummary");
-  const linebot = getProject("property-linebot");
-  const twDaily = getProject("ai-taiwan-daily");
-  const finDaily = getProject("ai-finance-daily");
-  const digest = getProject("ai-x-digest");
+  const series = SERIES["news-maniac"];
+  const members = series.memberIds.map((id) => getProject(id)).filter(Boolean);
 
   return `
-    <section id="featured" class="block" aria-labelledby="featured-title">
-      <div class="block-head">
-        <div>
-          <h2 id="featured-title" class="block-title">${esc(copy.featuredHeading)}</h2>
-          <p class="block-sub">${esc(copy.featuredSub)}</p>
+    <section class="bento-card bento-series" aria-labelledby="series-title">
+      <div class="series-head">
+        <div class="series-head-top">
+          <div class="series-title-row">
+            <h2 id="series-title" class="series-title">${esc(t(series.name))}</h2>
+            <span class="series-pill">${esc(t(series.badge))}</span>
+          </div>
+          <span class="series-stats">${esc(t(series.aggregateStats))}</span>
         </div>
+        <p class="series-tagline">${esc(t(series.tagline))}</p>
       </div>
-      <div class="feature-stack">
-        <article class="feature-panel" style="--tint:${esc(tube.tint)};">
-          <div class="feature-body">
-            <div class="feature-head">
-              <img class="icon-squircle" src="${esc(tube.icon)}" alt="${esc(t(tube.name))}" width="58" height="58" />
-              <div>
-                <div class="feature-kicker">
-                  ${renderStatusBadge(tube.status)}
-                  <span class="tag-plain mono">v2.3.0</span>
+      <div class="series-members">
+        ${members
+          .map((m) => {
+            const kindLabel = m.id === "ai-x-digest" ? copy.seriesLabelRead : copy.seriesLabelListen;
+            const primaryLink = m.links[0];
+            return `
+              <article class="series-member">
+                <div class="series-member-head">
+                  <img class="app-icon" src="${esc(m.icon)}" alt="${esc(t(m.name))}" width="50" height="50" />
+                  <span class="series-member-badge">${esc(m.stickerBadge)}</span>
                 </div>
-                <h3 class="feature-name">${esc(t(tube.name))}</h3>
-              </div>
-            </div>
-            <p class="feature-summary">${esc(t(tube.description))}</p>
-            <ul class="check-list">
-              ${t(tube.bullets).map((b) => `<li><span class="check-icon" aria-hidden="true">✓</span><span>${esc(b)}</span></li>`).join("")}
-            </ul>
-            <div class="feature-actions">
-              ${renderExternalLink(tube.links[0])}
-              <button type="button" class="btn btn-ghost" data-action="open-project" data-id="${esc(tube.id)}">${esc(copy.detailDetailsBtn)}</button>
-            </div>
-          </div>
-          ${renderPreviewStage("tubesummary")}
-        </article>
-
-        <article class="feature-panel" style="--tint:${esc(linebot.tint)};">
-          <div class="feature-body">
-            <div class="feature-head">
-              <img class="icon-squircle" src="${esc(linebot.icon)}" alt="${esc(t(linebot.name))}" width="58" height="58" />
-              <div>
-                <div class="feature-kicker">
-                  ${renderStatusBadge(linebot.status)}
-                  <span class="tag-plain mono">2 BOTS</span>
+                <div>
+                  <h3 class="series-member-name">${esc(t(m.name))}</h3>
+                  <div class="series-member-kind">${esc(kindLabel)}</div>
                 </div>
-                <h3 class="feature-name">${esc(t(linebot.name))}</h3>
-              </div>
-            </div>
-            <p class="feature-summary">${esc(t(linebot.description))}</p>
-            <ul class="check-list">
-              ${t(linebot.bullets).map((b) => `<li><span class="check-icon" aria-hidden="true">✓</span><span>${esc(b)}</span></li>`).join("")}
-            </ul>
-            <div class="feature-actions">
-              <button type="button" class="btn btn-primary" data-action="open-project" data-id="${esc(linebot.id)}">${esc(copy.detailDetailsBtn)}</button>
-              ${renderExternalLink(linebot.links[0])}
-            </div>
-          </div>
-          ${renderPreviewStage("property-linebot")}
-        </article>
-
-        <article class="feature-panel" style="--tint:${esc(twDaily.tint)};">
-          <div class="feature-body">
-            <div class="feature-head">
-              <img class="icon-squircle" src="${esc(twDaily.icon)}" alt="${esc(t(twDaily.name))}" width="54" height="54" />
-              <img class="icon-squircle" src="${esc(finDaily.icon)}" alt="${esc(t(finDaily.name))}" width="54" height="54" style="margin-left:-1.1rem;" />
-              <div>
-                <div class="feature-kicker">
-                  ${renderStatusBadge("live")}
-                  <span class="tag-plain mono">2 SHOWS</span>
+                <p class="series-member-desc">${esc(t(m.shortDigest))}</p>
+                <div class="series-member-actions">
+                  <a class="btn-link" href="${safeHref(primaryLink.url)}" target="_blank" rel="noopener noreferrer">${esc(copy.openWebShort)}</a>
+                  <button type="button" class="btn btn-sm" data-action="open-project" data-id="${esc(m.id)}">${esc(copy.detailDetailsBtn)}</button>
                 </div>
-                <h3 class="feature-name">${esc(copy.podcastPairName)}</h3>
-              </div>
-            </div>
-            <p class="feature-summary">${esc(copy.podcastPairDesc)}</p>
-            <ul class="check-list">
-              ${copy.podcastPairBullets.map((b) => `<li><span class="check-icon" aria-hidden="true">✓</span><span>${esc(b)}</span></li>`).join("")}
-            </ul>
-            <div class="feature-actions">
-              <button type="button" class="btn btn-primary" data-action="open-project" data-id="${esc(twDaily.id)}">${esc(copy.detailTaiwanBtn)}</button>
-              <button type="button" class="btn" data-action="open-project" data-id="${esc(finDaily.id)}">${esc(copy.detailFinanceBtn)}</button>
-            </div>
-          </div>
-          ${renderPreviewStage("podcasts")}
-        </article>
-
-        <article class="feature-panel" style="--tint:${esc(digest.tint)};">
-          <div class="feature-body">
-            <div class="feature-head">
-              <img class="icon-squircle" src="${esc(digest.icon)}" alt="${esc(t(digest.name))}" width="58" height="58" />
-              <div>
-                <div class="feature-kicker">
-                  ${renderStatusBadge(digest.status)}
-                  <span class="tag-plain mono">ISSUE 90</span>
-                </div>
-                <h3 class="feature-name">${esc(t(digest.name))}</h3>
-              </div>
-            </div>
-            <p class="feature-summary">${esc(t(digest.description))}</p>
-            <ul class="check-list">
-              ${t(digest.bullets).map((b) => `<li><span class="check-icon" aria-hidden="true">✓</span><span>${esc(b)}</span></li>`).join("")}
-            </ul>
-            <div class="feature-actions">
-              ${renderExternalLink(digest.links[0])}
-              ${renderExternalLink(digest.links[1])}
-              <button type="button" class="btn btn-ghost" data-action="open-project" data-id="${esc(digest.id)}">${esc(copy.detailDetailsBtn)}</button>
-            </div>
-          </div>
-          ${renderPreviewStage("ai-x-digest")}
-        </article>
+              </article>
+            `;
+          })
+          .join("")}
       </div>
+      <div class="series-disclosure">${esc(t(series.disclosure))}</div>
     </section>
   `;
 }
 
-function renderDirectoryTiles() {
+function renderCatalogCards() {
   const copy = UI_COPY[state.lang];
   const filtered =
     state.category === "all"
@@ -390,260 +187,211 @@ function renderDirectoryTiles() {
       : PROJECTS.filter((p) => p.category === state.category);
 
   if (!filtered.length) {
-    return `<p class="block-sub">${esc(copy.detailEmptyFilter)}</p>`;
+    return `<p class="section-sub">${esc(copy.detailEmptyFilter)}</p>`;
   }
 
   return filtered
-    .map(
-      (p) => `
-      <button type="button" class="tile" data-action="open-project" data-id="${esc(p.id)}">
-        <div class="tile-top">
-          <img class="icon-squircle" src="${esc(p.icon)}" alt="${esc(t(p.name))}" width="54" height="54" />
-          <div style="min-width:0;flex:1;">
-            <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.2rem;">
-              <h3 class="tile-name">${esc(t(p.name))}</h3>
-              ${renderStatusBadge(p.status)}
+    .map((p) => {
+      const series = p.seriesId ? SERIES[p.seriesId] : null;
+      return `
+        <button type="button" class="catalog-card" data-action="open-project" data-id="${esc(p.id)}">
+          <div class="catalog-top">
+            <img class="app-icon" src="${esc(p.icon)}" alt="${esc(t(p.name))}" width="48" height="48" />
+            <div style="min-width:0;flex:1;">
+              <div class="card-badges">
+                ${series ? `<span class="series-pill">${esc(t(series.name))}</span>` : ""}
+                ${renderStatusDot(p.status)}
+              </div>
+              <h3 class="catalog-name">${esc(t(p.name))}</h3>
+              <p class="catalog-sub">${esc(t(p.subtitle))}</p>
             </div>
-            <p class="tile-sub">${esc(t(p.subtitle))}</p>
           </div>
-        </div>
-        <p class="tile-desc">${esc(t(p.description))}</p>
-        <div class="tile-footer">
-          <div class="tile-tags">
-            ${t(p.platformTags).map((tag) => `<span class="tag-plain">${esc(tag)}</span>`).join("")}
+          <p class="catalog-desc">${esc(t(p.description))}</p>
+          <div class="catalog-footer">
+            <div class="catalog-tags">
+              ${t(p.platformTags).map((tag) => `<span class="meta-pill">${esc(tag)}</span>`).join("")}
+            </div>
+            <span class="catalog-cta">${esc(copy.detailViewMore)}</span>
           </div>
-          <span class="tile-cta">${esc(copy.detailViewMore)}</span>
-        </div>
-      </button>
-    `
-    )
+        </button>
+      `;
+    })
     .join("");
 }
 
 function renderHome() {
   const copy = UI_COPY[state.lang];
   const isZh = state.lang === "zh";
+  const tube = getProject("tubesummary");
+  const linebot = getProject("property-linebot");
   const podcastSync = getProject("podcast-sync");
-  const tubeSummary = getProject("tubesummary");
 
   document.title = isZh
-    ? `${SITE.brand} — AI Side Projects 作品集`
-    : `${SITE.brand} — AI Side Projects Portfolio`;
-
-  const matClass = state.hasPlayedMatIntro ? "mat mat-settled" : "mat";
-  state.hasPlayedMatIntro = true;
+    ? `${SITE.brand} — 日常的小痛點 轉化為 順手的小工具`
+    : `${SITE.brand} — Turning small daily friction into handy tools`;
 
   return `
     <div class="container">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <h1 id="hero-title" class="hero-title">${esc(copy.heroTitle)}</h1>
-          <div class="hero-tags" aria-label="${isZh ? "快速篩選分類" : "Quick category jump"}">
-            ${CATEGORIES.filter((c) => c.id !== "all")
-              .map(
-                (c) =>
-                  `<button type="button" class="tag" data-action="jump-category" data-category="${esc(c.id)}">${esc(t(c))}</button>`
-              )
-              .join("")}
-            <button type="button" class="tag" data-action="jump-section" data-section="about">${esc(copy.navAbout)}</button>
-          </div>
-          <p class="hero-lead">${esc(copy.heroLead)}</p>
-          <div class="hero-actions">
-            <button type="button" class="btn btn-primary btn-lg" data-action="jump-section" data-section="projects">${esc(copy.heroCtaPrimary)}</button>
-            <a class="btn btn-lg" href="${safeHref(SITE.githubUrl)}" target="_blank" rel="noopener noreferrer">${esc(copy.heroCtaGithub)} <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-
-        <aside class="${matClass}" aria-label="${isZh ? "作品貼紙板" : "Project sticker cutting mat"}">
-          <div class="mat-grid">
-            ${PROJECTS.map(
-              (p, i) => `
-              <div class="sticker-slot">
-                <button
-                  type="button"
-                  class="sticker"
-                  style="--tilt:${esc(p.tilt)};--delay:${i * 55}ms;"
-                  data-action="open-project"
-                  data-id="${esc(p.id)}"
-                  aria-label="${esc(t(p.name))} — ${esc(t(p.subtitle))}"
-                >
-                  <img src="${esc(p.icon)}" alt="${esc(t(p.name))}" width="112" height="112" />
-                  ${p.status === "wip" ? `<span class="sticker-wip-dot">WIP</span>` : ""}
-                </button>
-                <span class="sticker-label">${esc(t(p.shortName))}</span>
-              </div>
-            `
-            ).join("")}
-          </div>
-          <div class="mat-stamp">
-            <span>${esc(copy.matStampLeft)}</span>
-            <span>${esc(copy.matStampRight)}</span>
-          </div>
-        </aside>
-      </section>
-
-      <section class="block" aria-labelledby="stats-title">
-        <div class="block-head">
+      <div id="bento-wall" class="bento-grid">
+        <section class="bento-card bento-intro" aria-labelledby="hero-title">
           <div>
-            <h2 id="stats-title" class="block-title">${esc(copy.statsHeading)}</h2>
-            <p class="block-sub">${esc(copy.statsSub)}</p>
+            <div class="hero-eyebrow">${esc(copy.heroEyebrow)}</div>
+            <h1 id="hero-title" class="hero-title">
+              ${esc(copy.heroTitleLine1)}<br />
+              ${esc(copy.heroTitleLine2)} <span class="hero-accent">${esc(copy.heroTitleAccent)}</span>
+            </h1>
+            <p class="hero-lead">${esc(copy.heroLead)}</p>
           </div>
-        </div>
-        <div class="stat-shelf">
-          ${MILESTONES.map(
-            (m) => `
-            <a href="#project/${esc(m.projectId)}" class="stat-card" data-action="open-project" data-id="${esc(m.projectId)}">
-              <div class="stat-top">
-                <img class="icon-squircle" src="${esc(m.icon)}" alt="${esc(t(m.title))}" width="44" height="44" />
-                <span class="stat-value"><span class="mark">${esc(isZh ? m.value : m.valueEn)}</span></span>
+          <div style="display:flex;flex-direction:column;gap:1.1rem;">
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary" data-action="jump-section" data-section="projects">${esc(copy.heroCtaPrimary)}</button>
+              <a class="btn" href="${safeHref(SITE.githubUrl)}" target="_blank" rel="noopener noreferrer">${esc(copy.heroCtaGithub)}</a>
+              <a class="btn" href="mailto:${esc(SITE.email)}">${esc(copy.heroCtaEmail)}</a>
+            </div>
+            <div class="hero-footer-strip">
+              <span>${esc(copy.heroSummary)}</span>
+              <span>${esc(t(SITE.location))}</span>
+            </div>
+          </div>
+        </section>
+
+        ${renderNewsSeriesCard()}
+
+        <article class="bento-card bento-tube">
+          <div class="card-head">
+            <img class="app-icon" src="${esc(tube.icon)}" alt="${esc(t(tube.name))}" width="56" height="56" />
+            <div class="card-head-meta">
+              <div class="card-badges">
+                ${renderStatusDot(tube.status)}
+                <span class="meta-pill mono">v2.3.0</span>
               </div>
-              <div class="stat-label">${esc(t(m.title))}</div>
-              <div class="stat-meta">${esc(t(m.meta))}</div>
-            </a>
-          `
-          ).join("")}
-        </div>
-      </section>
+              <h2 class="card-title">${esc(t(tube.name))}</h2>
+              <p class="card-sub">${esc(t(tube.subtitle))}</p>
+            </div>
+          </div>
+          <p class="card-desc">${esc(t(tube.description))}</p>
+          <div class="spec-ribbon">
+            ${copy.tubeSpecs.map((s) => `<span class="spec-chip">${esc(s)}</span>`).join("")}
+          </div>
+          <div class="card-actions">
+            <div class="card-actions-left">
+              ${renderExternalLink(tube.links[0], "btn btn-primary btn-sm")}
+              ${renderExternalLink(tube.links[1], "btn btn-sm")}
+            </div>
+            <button type="button" class="btn-link" data-action="open-project" data-id="${esc(tube.id)}">${esc(copy.detailViewMore)}</button>
+          </div>
+        </article>
 
-      ${renderFeaturedSection()}
+        <article class="bento-card bento-linebot">
+          <div class="card-head">
+            <img class="app-icon" src="${esc(linebot.icon)}" alt="${esc(t(linebot.name))}" width="56" height="56" />
+            <div class="card-head-meta">
+              <div class="card-badges">
+                ${renderStatusDot(linebot.status)}
+                <span class="meta-pill mono">DUAL BOT</span>
+              </div>
+              <h2 class="card-title">${esc(t(linebot.name))}</h2>
+              <p class="card-sub">${esc(t(linebot.subtitle))}</p>
+            </div>
+          </div>
+          <div class="bot-lanes">
+            <div class="bot-lane">
+              <span class="bot-lane-label">${esc(copy.linebotResidentLabel)}</span>
+              <span class="bot-lane-text">${esc(copy.linebotResidentText)}</span>
+            </div>
+            <div class="bot-lane">
+              <span class="bot-lane-label">${esc(copy.linebotAdminLabel)}</span>
+              <span class="bot-lane-text">${esc(copy.linebotAdminText)}</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            ${renderExternalLink(linebot.links[0], "btn btn-sm")}
+            <button type="button" class="btn-link" data-action="open-project" data-id="${esc(linebot.id)}">${esc(copy.detailViewMore)}</button>
+          </div>
+        </article>
 
-      <section id="projects" class="block" aria-labelledby="all-title">
-        <div class="block-head">
+        <article class="bento-card bento-podcastsync">
+          <div class="card-head">
+            <img class="app-icon" src="${esc(podcastSync.icon)}" alt="${esc(t(podcastSync.name))}" width="56" height="56" />
+            <div class="card-head-meta">
+              <div class="card-badges">
+                ${renderStatusDot(podcastSync.status, true)}
+              </div>
+              <h2 class="card-title">${esc(t(podcastSync.name))}</h2>
+              <p class="card-sub">macOS · Swift</p>
+            </div>
+          </div>
+          <p class="card-desc">${esc(t(podcastSync.description))}</p>
+          <div class="card-actions">
+            <a class="btn btn-cream btn-sm" href="https://github.com/ufohead/PodcastSync" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <button type="button" class="btn-link btn-link-light" data-action="open-project" data-id="${esc(podcastSync.id)}">${esc(copy.detailViewMore)}</button>
+          </div>
+        </article>
+      </div>
+
+      <section id="projects" class="section-block" aria-labelledby="catalog-title">
+        <div class="section-head">
           <div>
-            <h2 id="all-title" class="block-title">${esc(copy.allHeading)}</h2>
-            <p class="block-sub">${esc(copy.allSub)}</p>
+            <h2 id="catalog-title" class="section-title">${esc(copy.catalogHeading)}</h2>
+            <p class="section-sub">${esc(copy.catalogSub)}</p>
           </div>
         </div>
-        <div class="filter-bar" role="tablist" aria-label="${isZh ? "分類篩選" : "Filter by category"}">
-          ${CATEGORIES.map(
-            (c) => `
-            <button
-              type="button"
-              role="tab"
-              aria-selected="${state.category === c.id}"
-              class="tag ${state.category === c.id ? "is-active" : ""}"
-              data-action="set-category"
-              data-category="${esc(c.id)}"
-            >${esc(t(c))}</button>
-          `
-          ).join("")}
+        <div class="filter-tabs" role="tablist" aria-label="${isZh ? "分類篩選" : "Filter by category"}">
+          ${CATEGORIES.map((c) => {
+            const count =
+              c.id === "all"
+                ? PROJECTS.length
+                : PROJECTS.filter((p) => p.category === c.id).length;
+            return `
+              <button
+                type="button"
+                role="tab"
+                aria-selected="${state.category === c.id}"
+                class="filter-tab ${state.category === c.id ? "is-active" : ""}"
+                data-action="set-category"
+                data-category="${esc(c.id)}"
+              >${esc(t(c))}<span class="catalog-count">(${count})</span></button>
+            `;
+          }).join("")}
         </div>
-        <div id="project-tiles" class="tiles">
-          ${renderDirectoryTiles()}
-        </div>
-      </section>
-
-      <section id="building" class="block" aria-labelledby="building-title">
-        <div class="block-head">
-          <div>
-            <h2 id="building-title" class="block-title">${esc(copy.buildingHeading)}</h2>
-            <p class="block-sub">${esc(copy.buildingSub)}</p>
-          </div>
-        </div>
-        <div class="project-list">
-          <article class="project-card" style="--tint:#ffe0bf;">
-            <div class="project-card-head">
-              <img class="icon-squircle" src="${esc(podcastSync.icon)}" alt="PodcastSync" width="48" height="48" />
-              <div>
-                <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
-                  <span class="project-repo">ufohead/PodcastSync</span>
-                  ${renderStatusBadge("wip")}
-                </div>
-                <span class="tile-sub">${esc(t(podcastSync.subtitle))}</span>
-              </div>
-            </div>
-            <p class="project-desc">${esc(t(podcastSync.description))}</p>
-            <ul class="check-list">
-              ${t(podcastSync.bullets).map((b) => `<li><span class="check-icon" aria-hidden="true">✓</span><span>${esc(b)}</span></li>`).join("")}
-            </ul>
-            <div class="project-actions">
-              <button type="button" class="btn btn-primary btn-sm" data-action="open-project" data-id="podcast-sync">${esc(copy.detailDetailsBtn)}</button>
-              <a class="btn btn-sm" href="https://github.com/ufohead/PodcastSync" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            </div>
-          </article>
-
-          <article class="project-card" style="--tint:#d6e2f7;">
-            <div class="project-card-head">
-              <img class="icon-squircle" src="${esc(tubeSummary.icon)}" alt="TubeSummary Support" width="48" height="48" />
-              <div>
-                <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
-                  <span class="project-repo">ufohead/tubeSummary-support</span>
-                  <span class="status-badge status-live">${isZh ? "公開" : "Public"}</span>
-                </div>
-                <span class="tile-sub">${isZh ? "說明文件 · 隱私權政策 · Issue 回報" : "Docs · Privacy policy · Issue tracker"}</span>
-              </div>
-            </div>
-            <p class="project-desc">${
-              isZh
-                ? "TubeSummary 的公開說明與問題追蹤儲存庫，包含完整權限說明、隱私權政策（PRIVACY.md）以及回報 Bug 的表單入口。"
-                : "Public documentation and issue tracker for TubeSummary, including permissions, PRIVACY.md, and bug report guidelines."
-            }</p>
-            <ul class="check-list">
-              <li><span class="check-icon" aria-hidden="true">✓</span><span>${isZh ? "公開透明說明每一項擴充功能權限與本機儲存原則" : "Transparent documentation of permissions and local-only storage"}</span></li>
-              <li><span class="check-icon" aria-hidden="true">✓</span><span>${isZh ? "開放 GitHub Issues 蒐集錯誤回報與新功能建議" : "Open GitHub Issues for bugs and feature requests"}</span></li>
-              <li><span class="check-icon" aria-hidden="true">✓</span><span>${isZh ? "提供雙語 README，方便中文與英文使用者快速上手" : "Bilingual README covering setup, providers, and Grid View 2.0"}</span></li>
-            </ul>
-            <div class="project-actions">
-              <button type="button" class="btn btn-primary btn-sm" data-action="open-project" data-id="tubesummary">${esc(isZh ? "TubeSummary 詳情" : "TubeSummary details")}</button>
-              <a class="btn btn-sm" href="https://github.com/ufohead/tubeSummary-support" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            </div>
-          </article>
+        <div id="catalog-grid" class="catalog-grid">
+          ${renderCatalogCards()}
         </div>
       </section>
 
-      <section id="about" class="block" aria-labelledby="about-title">
-        <div class="block-head">
-          <h2 id="about-title" class="block-title">${esc(copy.aboutHeading)}</h2>
-        </div>
-        <div class="about-grid">
-          <div class="about-bio">
-            <p>${esc(copy.aboutBio1)}</p>
-            <p>${esc(copy.aboutBio2)}</p>
-            <div class="about-stats">${esc(copy.aboutStats)}</div>
-            <div class="about-actions">
-              <a class="btn btn-primary" href="${safeHref(SITE.githubUrl)}" target="_blank" rel="noopener noreferrer">${esc(copy.aboutGithub)} ↗</a>
-              <a class="btn" href="mailto:${esc(SITE.email)}">${esc(copy.aboutEmail)} ✉</a>
+      <section id="about" class="section-block" aria-labelledby="about-title">
+        <div class="bento-grid">
+          <div class="bento-card bento-about">
+            <div>
+              <h2 id="about-title" class="section-title">${esc(copy.aboutHeading)}</h2>
+              <div class="about-bio" style="margin-top:0.85rem;">
+                <p>${esc(copy.aboutBio1)}</p>
+                <p>${esc(copy.aboutBio2)}</p>
+                <div class="about-stats-line">${esc(copy.aboutStats)}</div>
+              </div>
             </div>
-          </div>
-          <div>
-            <h3 class="sr-only">${esc(copy.capHeading)}</h3>
-            <div class="capabilities">
-              ${CAPABILITIES.map((cap) => {
-                const target = getProject(cap.linkProjectId);
-                return `
+            <div class="cap-grid">
+              ${CAPABILITIES.map(
+                (cap) => `
                   <div class="cap-item">
                     <h3>${esc(t(cap.title))}</h3>
                     <p>${esc(t(cap.body))}</p>
-                    ${
-                      target
-                        ? `<a class="cap-link" href="#project/${esc(target.id)}" data-action="open-project" data-id="${esc(target.id)}">${esc(t(target.shortName))} →</a>`
-                        : ""
-                    }
                   </div>
-                `;
-              }).join("")}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="block" aria-labelledby="support-title">
-        <div class="support-band">
-          <div class="support-left">
-            <h2 id="support-title" class="block-title">${esc(copy.supportHeading)}</h2>
-            <p>${esc(copy.supportLead)}</p>
-            <div class="support-links">
-              ${PROJECTS.map(
-                (p) =>
-                  `<button type="button" class="tag" data-action="open-project" data-id="${esc(p.id)}">${esc(t(p.shortName))}</button>`
+                `
               ).join("")}
             </div>
           </div>
-          <div class="support-right">
-            <h3>${esc(copy.supportCardTitle)}</h3>
-            <p>${esc(copy.supportCardDesc)}</p>
-            <a class="btn btn-primary" href="mailto:${esc(SITE.email)}">${esc(copy.supportMailBtn)}</a>
-            <a class="btn" href="https://github.com/ufohead/tubeSummary-support/issues" target="_blank" rel="noopener noreferrer">${esc(copy.supportIssueBtn)} ↗</a>
+
+          <div class="bento-card bento-contact">
+            <div>
+              <h2 class="section-title">${esc(copy.supportHeading)}</h2>
+              <p class="section-sub" style="margin-top:0.65rem;">${esc(copy.supportLead)}</p>
+            </div>
+            <div class="contact-actions">
+              <a class="btn btn-primary" href="mailto:${esc(SITE.email)}"><span>${esc(copy.supportMailBtn)}</span><span aria-hidden="true">✉</span></a>
+              <a class="btn" href="https://github.com/ufohead/tubeSummary-support/issues" target="_blank" rel="noopener noreferrer"><span>${esc(copy.supportIssueBtn.replace(" ↗", ""))}</span><span aria-hidden="true">↗</span></a>
+              <a class="btn" href="${safeHref(SITE.githubUrl)}" target="_blank" rel="noopener noreferrer"><span>${esc(copy.supportGithubBtn.replace(" ↗", ""))}</span><span aria-hidden="true">↗</span></a>
+            </div>
           </div>
         </div>
       </section>
@@ -657,40 +405,62 @@ function renderDetail(project) {
   const idx = PROJECTS.findIndex((p) => p.id === project.id);
   const prev = PROJECTS[(idx - 1 + PROJECTS.length) % PROJECTS.length];
   const next = PROJECTS[(idx + 1) % PROJECTS.length];
+  const series = project.seriesId ? SERIES[project.seriesId] : null;
+  const siblings = series
+    ? series.memberIds
+        .filter((id) => id !== project.id)
+        .map((id) => getProject(id))
+        .filter(Boolean)
+    : [];
 
   document.title = `${t(project.name)} — ${SITE.brand}`;
 
   return `
     <div class="container-inner">
-      <div class="detail-back-row">
+      <div class="detail-top-row">
         <button type="button" class="btn btn-sm" data-action="go-home">${esc(copy.backHome)}</button>
-        <div class="detail-meta-row">
-          ${renderStatusBadge(project.status)}
-          <span class="tag-plain mono">${esc(project.id)}</span>
-        </div>
+        <span class="meta-pill mono">${String(idx + 1).padStart(2, "0")} / ${String(PROJECTS.length).padStart(2, "0")}</span>
       </div>
 
-      <section class="detail-hero" style="--tint:${esc(project.tint)};" aria-labelledby="detail-title">
-        <div class="detail-icon-wrap">
-          <img src="${esc(project.icon)}" alt="${esc(t(project.name))}" width="148" height="148" />
-          <span class="rank-sticker">${esc(project.stickerBadge)}</span>
-        </div>
-        <div class="detail-info">
-          <div class="detail-meta-row">
-            ${t(project.platformTags).map((tag) => `<span class="tag-plain">${esc(tag)}</span>`).join("")}
+      <section class="detail-hero-card" aria-labelledby="detail-title">
+        <img class="app-icon" src="${esc(project.icon)}" alt="${esc(t(project.name))}" width="100" height="100" />
+        <div>
+          <div class="card-badges">
+            ${series ? `<span class="series-pill">${esc(t(series.name))}</span>` : ""}
+            ${renderStatusDot(project.status)}
+            <span class="meta-pill mono">${esc(project.stickerBadge)}</span>
           </div>
           <h1 id="detail-title" class="detail-title">${esc(t(project.name))}</h1>
-          <p class="detail-tagline">${esc(t(project.description))}</p>
+          <p class="detail-desc">${esc(t(project.description))}</p>
           ${
             project.status === "private-prod" || project.status === "wip"
-              ? `<p class="preview-muted" style="font-weight:600;">${esc(copy.detailNoticePrivate)}</p>`
+              ? `<p class="detail-notice">${esc(copy.detailNoticePrivate)}</p>`
               : ""
           }
-          <div class="detail-actions">
+          <div class="detail-links">
             ${project.links.map((link) => renderExternalLink(link)).join("")}
           </div>
         </div>
       </section>
+
+      <div class="detail-specs">
+        <div class="detail-spec-cell">
+          <div class="detail-spec-label">${isZh ? "狀態" : "STATUS"}</div>
+          <div class="detail-spec-value">${esc(t(STATUS_META[project.status]))}</div>
+        </div>
+        <div class="detail-spec-cell">
+          <div class="detail-spec-label">${isZh ? "分類" : "CATEGORY"}</div>
+          <div class="detail-spec-value">${esc(getCategoryLabel(project.category))}</div>
+        </div>
+        <div class="detail-spec-cell">
+          <div class="detail-spec-label">${isZh ? "平台" : "PLATFORMS"}</div>
+          <div class="detail-spec-value">${esc(t(project.platformTags).join(" · "))}</div>
+        </div>
+        <div class="detail-spec-cell">
+          <div class="detail-spec-label">${isZh ? "最後校對" : "VERIFIED"}</div>
+          <div class="detail-spec-value mono">${esc(SITE.updated)}</div>
+        </div>
+      </div>
 
       <section class="detail-section" aria-labelledby="detail-features-title">
         <h2 id="detail-features-title">${esc(copy.detailFeatures)}</h2>
@@ -708,21 +478,48 @@ function renderDetail(project) {
         </div>
       </section>
 
-      <section class="detail-section detail-grid-2">
+      <section class="detail-section detail-split">
         <div class="detail-box">
-          <h2 style="font-size:1.3rem;margin-bottom:0.85rem;">${esc(copy.detailHighlights)}</h2>
-          <ul class="episode-list">
+          <h2 style="font-size:1.15rem;margin-bottom:0.85rem;">${esc(copy.detailHighlights)}</h2>
+          <ul class="highlight-list">
             ${t(project.highlights).map((item) => `<li>${esc(item)}</li>`).join("")}
           </ul>
         </div>
         <div class="detail-box">
-          <h2 style="font-size:1.3rem;margin-bottom:0.85rem;">${esc(copy.detailStack)}</h2>
-          <div class="stack-pills">
-            ${project.stack.map((s) => `<span class="tag-plain mono">${esc(s)}</span>`).join("")}
+          <h2 style="font-size:1.15rem;margin-bottom:0.85rem;">${esc(copy.detailStack)}</h2>
+          <div class="stack-list">
+            ${project.stack.map((s) => `<span class="meta-pill mono">${esc(s)}</span>`).join("")}
           </div>
-          <p class="preview-muted" style="margin-top:1rem;">${isZh ? `資料最後校對日期：${SITE.updated}` : `Last verified: ${SITE.updated}`}</p>
         </div>
       </section>
+
+      ${
+        siblings.length
+          ? `
+        <section class="detail-section" aria-labelledby="siblings-title">
+          <h2 id="siblings-title">${esc(copy.detailSeriesMore)}</h2>
+          <div class="series-siblings">
+            ${siblings
+              .map(
+                (s) => `
+                <button type="button" class="sibling-card" data-action="open-project" data-id="${esc(s.id)}">
+                  <img class="app-icon" src="${esc(s.icon)}" alt="${esc(t(s.name))}" width="48" height="48" />
+                  <div>
+                    <div class="card-badges">
+                      <span class="series-member-badge">${esc(s.stickerBadge)}</span>
+                    </div>
+                    <h3 class="catalog-name">${esc(t(s.name))}</h3>
+                    <p class="catalog-sub">${esc(t(s.subtitle))}</p>
+                  </div>
+                </button>
+              `
+              )
+              .join("")}
+          </div>
+        </section>
+      `
+          : ""
+      }
 
       <section class="detail-section" aria-labelledby="detail-faq-title">
         <h2 id="detail-faq-title">${esc(copy.detailFaq)}</h2>
@@ -817,9 +614,9 @@ function updateCategoryFilter(categoryId) {
     btn.classList.toggle("is-active", active);
     btn.setAttribute("aria-selected", String(active));
   });
-  const tiles = document.getElementById("project-tiles");
-  if (tiles) {
-    tiles.innerHTML = renderDirectoryTiles();
+  const grid = document.getElementById("catalog-grid");
+  if (grid) {
+    grid.innerHTML = renderCatalogCards();
   }
 }
 
@@ -861,13 +658,6 @@ function bindEvents() {
     if (action === "jump-section") {
       event.preventDefault();
       goHome(trigger.dataset.section);
-      return;
-    }
-
-    if (action === "jump-category") {
-      event.preventDefault();
-      state.category = trigger.dataset.category || "all";
-      goHome("projects");
       return;
     }
 
