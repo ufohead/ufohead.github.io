@@ -638,27 +638,35 @@ main {
   color: var(--ink-faint);
 }
 
-/* Row 2: TubeSummary (5 cols) + LINE Bot (4 cols) + PodcastSync (3 cols) */
+/* Row 2: TubeSummary (6 cols) + LINE Bot (6 cols) */
 .bento-tube {
-  grid-column: span 5;
+  grid-column: span 6;
   padding: 1.5rem 1.6rem;
   gap: 1.05rem;
 }
 
 .bento-linebot {
-  grid-column: span 4;
+  grid-column: span 6;
   background: var(--surface-sage);
   border-color: #d3e3dc;
   padding: 1.5rem 1.55rem;
   gap: 1rem;
 }
 
+/* Row 3: Baby Contrast Cards (7 cols) + PodcastSync (5 cols) */
+.bento-babycards {
+  grid-column: span 7;
+  padding: 1.5rem 1.6rem;
+  gap: 1.05rem;
+  background: var(--surface);
+}
+
 .bento-podcastsync {
-  grid-column: span 3;
+  grid-column: span 5;
   background: var(--surface-dark);
   border-color: var(--surface-dark);
   color: #f6f3ec;
-  padding: 1.5rem 1.45rem;
+  padding: 1.5rem 1.55rem;
   gap: 1rem;
 }
 
@@ -1312,16 +1320,11 @@ main {
     grid-column: span 12;
   }
 
-  .bento-tube {
-    grid-column: span 6;
-  }
-
-  .bento-linebot {
-    grid-column: span 6;
-  }
-
+  .bento-tube,
+  .bento-linebot,
+  .bento-babycards,
   .bento-podcastsync {
-    grid-column: span 12;
+    grid-column: span 6;
   }
 
   .bento-about,
@@ -1379,6 +1382,7 @@ main {
 
   .bento-tube,
   .bento-linebot,
+  .bento-babycards,
   .bento-podcastsync {
     grid-column: span 12;
   }

@@ -14,6 +14,7 @@ Sheng-Wen Tseng (`ufohead`) 的 side projects 作品牆，採用模組化 Bento 
 ### 工具與自動化
 - **TubeSummary** — Chrome 擴充功能（YouTube AI 摘要與 Grid View 2.0）
 - **物業管理用 LINE Bot** — 住戶端與管理中心端雙 Bot 協作（私有部署）
+- **黑白卡圖庫** — 純靜態網頁（168 張原創嬰兒黑白視覺卡，CC0 免費下載與列印）
 - **PodcastSync** — macOS 原生 App（Swift，開發中，支援同步到 Shokz 游泳用耳機）
 
 ## 檔案結構
@@ -34,7 +35,7 @@ Sheng-Wen Tseng (`ufohead`) 的 side projects 作品牆，採用模組化 Bento 
 │   ├── update-news-stats.mjs  # 冪等更新腳本（僅在數據變動時原子寫入）
 │   └── update-news-stats.test.mjs
 └── assets/
-    └── icons/                 # 6 張 256×256 PNG 作品圖示
+    └── icons/                 # 7 張 256×256 PNG 作品圖示
 ```
 
 ## 每日自動更新與本機驗證

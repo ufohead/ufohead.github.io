@@ -55,25 +55,25 @@ export const UI_COPY = {
     navWall: "作品牆",
     navCatalog: "全部目錄",
     navAbout: "關於與聯絡",
-    heroEyebrow: "TAIPEI · 2025–2026 · 6 PROJECTS",
+    heroEyebrow: "TAIPEI · 2025–2026 · 7 PROJECTS",
     heroTitleLine1: "日常的小痛點",
     heroTitleLine2: "轉化為",
     heroTitleAccent: "順手的小工具",
     heroLead:
-      "整理我用 AI 協作完成的 side projects，涵蓋新聞狂系列（兩檔每日 Podcast 與 AI Coding 電子報）、YouTube 摘要擴充功能、社區物業雙 LINE Bot，以及開發中的 macOS App。",
-    heroCtaPrimary: "瀏覽全部 6 項",
+      "整理我用 AI 協作完成的 side projects，涵蓋新聞狂系列（兩檔每日 Podcast 與 AI Coding 電子報）、YouTube 摘要擴充功能、社區物業雙 LINE Bot、嬰兒黑白卡圖庫，以及開發中的 macOS App。",
+    heroCtaPrimary: "瀏覽全部 7 項",
     heroCtaGithub: "GitHub ↗",
     heroCtaLinkedin: "LinkedIn ↗",
     heroCtaEmail: "Email",
-    heroSummary: "4 項已上線 · 1 組私有部署 · 1 項開發中",
+    heroSummary: "5 項已上線 · 1 組私有部署 · 1 項開發中",
     catalogHeading: "全部作品目錄",
     catalogSub: "依系列與用途快速篩選，點擊卡片查看完整功能、技術堆疊與常見問題",
     aboutHeading: "關於我與作法",
     aboutBio1:
       "我是 Sheng-Wen Tseng（ufohead），住在台北的軟體開發者。這些專案從自己的日常需求出發，透過 AI 協作把想法快速做成能每天運作的工具與資訊流。",
     aboutBio2:
-      "無論是通勤聽新聞、篩選 YouTube 影片或處理社區報修，我偏好輕量、隱私優先、少維護成本的架構。",
-    aboutStats: "已上線公開 4 項（含新聞狂系列 3 項）· 社區實戰雙 Bot 1 組 · 開發中 Swift App 1 項",
+      "無論是通勤聽新聞、篩選 YouTube 影片、處理社區報修或整理育兒資源，我偏好輕量、隱私優先、少維護成本的架構。",
+    aboutStats: "已上線公開 5 項（含新聞狂系列 3 項）· 社區實戰雙 Bot 1 組 · 開發中 Swift App 1 項",
     supportHeading: "想交流或回報問題？",
     supportLead:
       "使用 TubeSummary 遇到問題、想討論物業管理 LINE Bot 導入經驗，或對新聞狂系列工作流有興趣，歡迎直接聯繫。",
@@ -95,6 +95,7 @@ export const UI_COPY = {
     detailEmptyFilter: "這個分類目前沒有作品。",
     detailNoticePrivate: "此專案程式碼為私有儲存庫，以下僅展示已公開架構與流程說明。",
     tubeSpecs: ["實用 9/10", "娛樂 6/10", "8 家 AI / 免 Key", "Grid View 2.0"],
+    babyCardsSpecs: ["168 張原創", "14 主題", "PNG / SVG / PDF", "CC0 免費"],
     linebotResidentLabel: "住戶端",
     linebotResidentText: "線上報修、防頻繁與去重建議、周邊公車動態查詢",
     linebotAdminLabel: "管理中心",
@@ -109,25 +110,25 @@ export const UI_COPY = {
     navWall: "Projects",
     navCatalog: "Catalog",
     navAbout: "About",
-    heroEyebrow: "TAIPEI · 2025–2026 · 6 PROJECTS",
+    heroEyebrow: "TAIPEI · 2025–2026 · 7 PROJECTS",
     heroTitleLine1: "Turning small daily friction",
     heroTitleLine2: "into",
     heroTitleAccent: "handy tools",
     heroLead:
-      "Side projects built with AI collaboration: the Newsaholic Series (two daily podcasts and a coding newsletter), a YouTube Chrome extension, dual property-management LINE Bots, and a macOS app in development.",
-    heroCtaPrimary: "Browse all 6",
+      "Side projects built with AI collaboration: the Newsaholic Series (two daily podcasts and a coding newsletter), a YouTube Chrome extension, dual property-management LINE Bots, a free baby contrast card library, and a macOS app in development.",
+    heroCtaPrimary: "Browse all 7",
     heroCtaGithub: "GitHub ↗",
     heroCtaLinkedin: "LinkedIn ↗",
     heroCtaEmail: "Email",
-    heroSummary: "4 live · 1 private deployment · 1 WIP",
+    heroSummary: "5 live · 1 private deployment · 1 WIP",
     catalogHeading: "Full project catalog",
     catalogSub: "Filter by series or focus. Select any card for features, stack notes, and FAQ.",
     aboutHeading: "About & approach",
     aboutBio1:
       "I am Sheng-Wen Tseng (ufohead), a software developer in Taipei. These tools grow out of everyday routines and rely on AI-assisted workflows to ship fast and stay durable.",
     aboutBio2:
-      "From morning audio news to YouTube triage and community repairs, I favor lightweight, privacy-first architectures with minimal upkeep.",
-    aboutStats: "4 publicly live (3 in Newsaholic Series) · 1 private dual-bot suite · 1 Swift app WIP",
+      "From morning audio news to YouTube triage, community repairs, and parenting printables, I favor lightweight, privacy-first architectures with minimal upkeep.",
+    aboutStats: "5 publicly live (3 in Newsaholic Series) · 1 private dual-bot suite · 1 Swift app WIP",
     supportHeading: "Questions or feedback?",
     supportLead:
       "Reach out if you use TubeSummary, want to compare notes on property-management LINE Bots, or are curious about the Newsaholic daily pipeline.",
@@ -149,6 +150,7 @@ export const UI_COPY = {
     detailEmptyFilter: "No projects match this category.",
     detailNoticePrivate: "Source code is hosted in a private repository. Only confirmed architecture and workflows are listed here.",
     tubeSpecs: ["Utility 9/10", "Fun 6/10", "8 AI APIs / Keyless", "Grid View 2.0"],
+    babyCardsSpecs: ["168 Original", "14 Themes", "PNG / SVG / PDF", "CC0 Free"],
     linebotResidentLabel: "Resident",
     linebotResidentText: "Repair tickets, deduplicated suggestions, live gate bus arrivals",
     linebotAdminLabel: "Admin",
@@ -748,6 +750,117 @@ export const PROJECTS = [
         {
           q: "Why include caveats on reported numbers?",
           a: "Many AI benchmarks are vendor-reported without independent replication. Explicit notes keep editorial judgment transparent.",
+        },
+      ],
+    },
+  },
+  {
+    id: "baby-contrast-cards",
+    category: "tools",
+    seriesId: null,
+    status: "live",
+    icon: "assets/icons/baby-contrast-cards.png",
+    name: { zh: "黑白卡圖庫", en: "Baby Contrast Cards" },
+    shortName: { zh: "黑白卡圖庫", en: "Baby Cards" },
+    subtitle: {
+      zh: "純靜態網頁 · 168 張原創嬰兒黑白視覺卡",
+      en: "Static Web App · 168 original baby contrast cards",
+    },
+    stickerBadge: "168 CARDS",
+    description: {
+      zh: "168 張原創高對比嬰兒黑白視覺卡（14 主題 × 12 張），適合 0–6 個月視覺刺激與追視練習。PNG、SVG 與 A4 PDF 免費下載，支援月齡篩選、4/6/9 版列印與瀏覽器端打包 ZIP。",
+      en: "168 original high-contrast baby visual cards (14 themes × 12 cards) for 0–6 month visual stimulation. Free PNG, SVG, and A4 PDF downloads with age filters, 4/6/9-up print layouts, and client-side ZIP export.",
+    },
+    bullets: {
+      zh: [
+        "14 個主題 × 12 張原創程式化向量圖案，提供 1024×1024 PNG 與對應 SVG 原始檔",
+        "依月齡（0–2／2–4／3–6 個月）與主題篩選，支援勾選列印 4／6／9 版與裁切線",
+        "純前端離線可用、無追蹤無註冊，全部圖案以 CC0 釋出並提供 30 份 ZIP／A4 PDF 免費下載",
+      ],
+      en: [
+        "14 themes × 12 programmatically generated vector cards in 1024×1024 PNG and SVG",
+        "Filter by age (0–2 / 2–4 / 3–6 months) and theme, with custom 4 / 6 / 9-up print sheets",
+        "Offline-ready static site with zero tracking or paywalls; CC0 artwork with 30 prebuilt ZIP/PDF bundles",
+      ],
+    },
+    platformTags: {
+      zh: ["Web 離線可用", "PNG / SVG / PDF", "CC0 免費"],
+      en: ["Offline Web", "PNG / SVG / PDF", "CC0 Free"],
+    },
+    links: [
+      {
+        label: { zh: "開啟黑白卡圖庫", en: "Open Web App" },
+        url: "https://ufohead.github.io/baby-contrast-cards/",
+        primary: true,
+      },
+      {
+        label: { zh: "GitHub 原始碼", en: "GitHub Source" },
+        url: "https://github.com/ufohead/baby-contrast-cards",
+        primary: false,
+      },
+    ],
+    features: {
+      zh: [
+        {
+          title: "168 張原創程式化圖卡",
+          body: "涵蓋幾何圖形、追視線條、動物輪廓、表情臉孔、交通工具、太空世界等 14 個主題，全部以純 SVG 程式繪製。",
+        },
+        {
+          title: "月齡篩選與 4／6／9 版列印",
+          body: "可依建議月齡與關鍵字挑選卡片，加入清單後即時預覽 A4／Letter 4、6 或 9 版與裁切線，直接列印或存為 PDF。",
+        },
+        {
+          title: "原生 ZIP 打包與離線可用",
+          body: "零框架、零後端、無分析追蹤，「下載篩選結果」於瀏覽器端原生打包 ZIP，也備妥 14 組主題包與 28 頁完整 PDF。",
+        },
+      ],
+      en: [
+        {
+          title: "168 original vector cards",
+          body: "14 themes including geometry, tracking lines, animals, faces, vehicles, and space, drawn programmatically in SVG.",
+        },
+        {
+          title: "Age filters & print builder",
+          body: "Pick cards by recommended age or search, add them to a print queue, and preview 4/6/9-up A4 or Letter sheets with crop marks.",
+        },
+        {
+          title: "Client-side ZIP & offline",
+          body: "Zero framework, zero backend, and zero analytics. Packages filtered cards into ZIP natively in the browser alongside 30 ready bundles.",
+        },
+      ],
+    },
+    highlights: {
+      zh: [
+        "14 個主題含幾何、追視、動物、表情、生活用品、交通工具、水果、天氣、海洋、農場、太空、數量、花紋與身體部位。",
+        "預先打包 14 個主題 ZIP、14 個主題 A4 PDF、完整 A4 PDF（28 頁，3.1 MB）與全站 PNG+SVG ZIP（4.5 MB）。",
+        "圖案以 CC0 釋出可自由列印與分享；內容僅供親子互動參考，非醫療器材。",
+      ],
+      en: [
+        "14 themes covering geometry, tracking, animals, faces, everyday items, vehicles, fruit, weather, ocean, farm, space, dots, patterns, and body parts.",
+        "Ships 14 theme ZIPs, 14 theme A4 PDFs, a 28-page full A4 PDF (3.1 MB), and a full PNG+SVG archive (4.5 MB).",
+        "Released under CC0 for free printing and sharing. For parent-baby interaction only, not a medical device.",
+      ],
+    },
+    stack: ["HTML5 / CSS", "Vanilla JavaScript", "Programmatic SVG", "Client-side ZIP", "Python / Pillow PDF", "CC0"],
+    faq: {
+      zh: [
+        {
+          q: "真的全部免費且免註冊嗎？",
+          a: "是。所有 168 張 PNG、SVG 與 A4／Letter 列印 PDF 皆完全免費下載，無付費牆也無須註冊帳號，圖案採 CC0 釋出。",
+        },
+        {
+          q: "可以直接用家用印表機列印嗎？",
+          a: "可以。除了現成下載的 28 頁完整 A4 PDF，也可在網站上勾選喜歡的卡片，切換 4／6／9 版與裁切線後直接列印。",
+        },
+      ],
+      en: [
+        {
+          q: "Is everything really free with no sign-up?",
+          a: "Yes. All 168 PNG, SVG, and printable A4/Letter PDF assets are free with no paywall or account required, released under CC0.",
+        },
+        {
+          q: "Can I print them on a home printer?",
+          a: "Yes. Download the ready-made 28-page A4 PDF or select specific cards on the site and print 4/6/9-up layouts with crop marks.",
         },
       ],
     },

@@ -239,6 +239,7 @@ function renderHome() {
   const isZh = state.lang === "zh";
   const tube = getProject("tubesummary");
   const linebot = getProject("property-linebot");
+  const babyCards = getProject("baby-contrast-cards");
   const podcastSync = getProject("podcast-sync");
 
   document.title = isZh
@@ -323,6 +324,31 @@ function renderHome() {
           <div class="card-actions">
             ${renderExternalLink(linebot.links[0], "btn btn-sm")}
             <button type="button" class="btn-link" data-action="open-project" data-id="${esc(linebot.id)}">${esc(copy.detailViewMore)}</button>
+          </div>
+        </article>
+
+        <article class="bento-card bento-babycards">
+          <div class="card-head">
+            <img class="app-icon" src="${esc(babyCards.icon)}" alt="${esc(t(babyCards.name))}" width="56" height="56" />
+            <div class="card-head-meta">
+              <div class="card-badges">
+                ${renderStatusDot(babyCards.status)}
+                <span class="meta-pill mono">${esc(babyCards.stickerBadge)}</span>
+              </div>
+              <h2 class="card-title">${esc(t(babyCards.name))}</h2>
+              <p class="card-sub">${esc(t(babyCards.subtitle))}</p>
+            </div>
+          </div>
+          <p class="card-desc">${esc(t(babyCards.description))}</p>
+          <div class="spec-ribbon">
+            ${copy.babyCardsSpecs.map((s) => `<span class="spec-chip">${esc(s)}</span>`).join("")}
+          </div>
+          <div class="card-actions">
+            <div class="card-actions-left">
+              ${renderExternalLink(babyCards.links[0], "btn btn-primary btn-sm")}
+              ${renderExternalLink(babyCards.links[1], "btn btn-sm")}
+            </div>
+            <button type="button" class="btn-link" data-action="open-project" data-id="${esc(babyCards.id)}">${esc(copy.detailViewMore)}</button>
           </div>
         </article>
 
