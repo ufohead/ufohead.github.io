@@ -1,4 +1,4 @@
-name: Update Newsaholic Series Stats
+name: Update Daily Stats (Newsaholic & TubeSummary)
 
 on:
   schedule:
@@ -28,13 +28,15 @@ jobs:
       - name: Run parser tests
         run: node --test scripts/update-news-stats.test.mjs
 
-      - name: Update Newsaholic stats
+      - name: Update Newsaholic & TubeSummary stats
         id: update
         run: node scripts/update-news-stats.mjs
 
       - name: Commit and push changes
         id: commit
         if: steps.update.outputs.changed == 'true'
+        env:
+          SUMMARY: ${{ steps.update.outputs.summary }}
         run: |
           if git diff --quiet data/news-stats.js; then
             echo "pushed=false" >> "$GITHUB_OUTPUT"
@@ -43,7 +45,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/news-stats.js
-          git commit -m "chore(news): update Newsaholic stats (${{ steps.update.outputs.summary }})"
+          git commit -m "chore(stats): update daily stats (${SUMMARY})"
           git push origin HEAD:master
           echo "pushed=true" >> "$GITHUB_OUTPUT"
 

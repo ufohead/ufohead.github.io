@@ -3,6 +3,7 @@ import { NEWS_STATS } from "./news-stats.js";
 const twStats = NEWS_STATS.shows["ai-taiwan-daily"];
 const finStats = NEWS_STATS.shows["ai-finance-daily"];
 const digestStats = NEWS_STATS.shows["ai-x-digest"];
+const tubeStats = NEWS_STATS.extensions.tubesummary;
 const totalPodcastEpisodes = twStats.episodeCount + finStats.episodeCount;
 const digestEditionZh = digestStats.editionNumber
   ? `第 ${digestStats.editionNumber} 版`
@@ -10,6 +11,52 @@ const digestEditionZh = digestStats.editionNumber
 const digestEditionEn = digestStats.editionNumber
   ? `Issue #${digestStats.editionNumber}`
   : digestStats.latestDateLabel;
+
+const EN_MONTH_NAMES = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
+function formatTubeSummaryHighlightZh(tube) {
+  const parts = [`版本 ${tube.versionBadge}`];
+  const dateMatch = typeof tube.updatedDate === "string"
+    ? tube.updatedDate.match(/^(\d{4})-(\d{2})-(\d{2})$/)
+    : null;
+  if (dateMatch) {
+    parts.push(`於 ${Number(dateMatch[1])} 年 ${Number(dateMatch[2])} 月 ${Number(dateMatch[3])} 日更新`);
+  }
+  if (tube.sizeLabel) {
+    parts.push(`封裝大小約 ${tube.sizeLabel}`);
+  }
+  return `${parts.join("，")}。`;
+}
+
+function formatTubeSummaryHighlightEn(tube) {
+  const parts = [`Version ${tube.versionBadge}`];
+  const dateMatch = typeof tube.updatedDate === "string"
+    ? tube.updatedDate.match(/^(\d{4})-(\d{2})-(\d{2})$/)
+    : null;
+  if (dateMatch) {
+    const monthName = EN_MONTH_NAMES[Number(dateMatch[2]) - 1];
+    if (monthName) {
+      parts.push(`updated ${monthName} ${Number(dateMatch[3])}, ${Number(dateMatch[1])}`);
+    }
+  }
+  if (tube.sizeLabel) {
+    parts.push(`packaged at ${tube.sizeLabel}`);
+  }
+  return `${parts.join(", ")}.`;
+}
 
 function formatPodcastEpisodeZh(ep) {
   return ep.durationMinutes ? `${ep.title} · ${ep.durationMinutes} 分鐘` : ep.title;
@@ -201,7 +248,7 @@ export const PROJECTS = [
       zh: "Chrome 擴充功能 · YouTube 影片 AI 摘要",
       en: "Chrome Extension · YouTube AI summaries",
     },
-    stickerBadge: "v2.3.0",
+    stickerBadge: tubeStats.versionBadge,
     description: {
       zh: "滑鼠移到 YouTube 縮圖，3 秒判斷值不值得點開。零後端、零訂閱費的 Manifest V3 擴充功能，支援 8 家 AI 供應商、免 Key 網頁 AI 橋接、無字幕倍速轉錄與 Grid View 2.0 多格觀看牆。",
       en: "Hover any YouTube thumbnail to decide in 3 seconds if a video is worth watching. A zero-backend Manifest V3 extension supporting 8 AI providers, keyless web AI bridge, accelerated ASR transcription, and Grid View 2.0.",
@@ -266,12 +313,12 @@ export const PROJECTS = [
     },
     highlights: {
       zh: [
-        "版本 v2.3.0，於 2026 年 12 月 14 日更新，封裝大小約 283KiB。",
+        formatTubeSummaryHighlightZh(tubeStats),
         "零建置步驟、零第三方套件、所有摘要快取與 API 金鑰皆只儲存在使用者瀏覽器本機。",
         "提供獨立公開支援庫 tubeSummary-support，完整列出權限用途與隱私權政策。",
       ],
       en: [
-        "Version v2.3.0, updated December 14, 2026, packaged at 283KiB.",
+        formatTubeSummaryHighlightEn(tubeStats),
         "Zero build step, zero third-party bundles; all caches and keys stay strictly in local browser storage.",
         "Public support repository tubeSummary-support documents permissions and privacy policy.",
       ],

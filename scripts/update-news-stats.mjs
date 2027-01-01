@@ -5,6 +5,8 @@ import {
   parseSoundOnRss,
   parseButtondownRss,
   parseDigestWebHtml,
+  parseChromeCrxUpdateXml,
+  parseChromeWebStoreHtml,
   mergeNewsStats,
   formatNewsStatsModule,
 } from "./lib/news-parsers.mjs";
@@ -33,6 +35,16 @@ const FEEDS = {
   "ai-x-digest-web": {
     url: "https://gvr458ghvqrmp.space.mcode.io/",
     parse: parseDigestWebHtml,
+    required: false,
+  },
+  "tubesummary-crx": {
+    url: "https://clients2.google.com/service/update2/crx?response=xml&acceptformat=crx3&prodversion=131.0.0.0&x=id%3Doahngdbfgifgcjpfaoekcjfkcaeimjoh%26uc",
+    parse: parseChromeCrxUpdateXml,
+    required: false,
+  },
+  "tubesummary-cws": {
+    url: "https://chromewebstore.google.com/detail/oahngdbfgifgcjpfaoekcjfkcaeimjoh?hl=en",
+    parse: parseChromeWebStoreHtml,
     required: false,
   },
 };
@@ -101,8 +113,8 @@ async function main() {
     })
   );
 
-  if (coreFailures.length === 3) {
-    console.error("[error] All 3 core Newsaholic feeds failed; refusing to write news-stats.js");
+  if (coreFailures.length === 3 && !fetched["tubesummary-crx"] && !fetched["tubesummary-cws"]) {
+    console.error("[error] All core Newsaholic and TubeSummary feeds failed; refusing to write news-stats.js");
     process.exit(1);
   }
 
@@ -117,7 +129,8 @@ async function main() {
   const tw = stats.shows["ai-taiwan-daily"];
   const fin = stats.shows["ai-finance-daily"];
   const digest = stats.shows["ai-x-digest"];
-  const summary = `TW ${tw.latestBadge} / FIN ${fin.latestBadge} / Digest ${digest.editionNumber ? `#${digest.editionNumber}` : digest.latestDateLabel}`;
+  const tube = stats.extensions.tubesummary;
+  const summary = `TW ${tw.latestBadge} / FIN ${fin.latestBadge} / Digest ${digest.editionNumber ? `#${digest.editionNumber}` : digest.latestDateLabel} / TubeSummary ${tube.versionBadge}`;
 
   if (changed) {
     fs.mkdirSync(path.dirname(OUTPUT_PATH), { recursive: true });

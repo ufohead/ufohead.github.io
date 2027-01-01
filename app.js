@@ -280,7 +280,7 @@ function renderHome() {
             <div class="card-head-meta">
               <div class="card-badges">
                 ${renderStatusDot(tube.status)}
-                <span class="meta-pill mono">v2.3.0</span>
+                <span class="meta-pill mono">${esc(tube.stickerBadge)}</span>
               </div>
               <h2 class="card-title">${esc(t(tube.name))}</h2>
               <p class="card-sub">${esc(t(tube.subtitle))}</p>

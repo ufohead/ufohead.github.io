@@ -169,7 +169,7 @@ export function parseButtondownRss(xml) {
 
 export function parseDigestWebHtml(html) {
   const text = String(html ?? "");
-  const edMatch = text.match(/第\s*(\d+)\s*版/);
+  const edMatch = text.match(/第\s*(\d+)\s*版\s*·\s*產生於/);
   const badgeMatch = text.match(/class="date-badge"[^>]*>([^<]+)</i);
   const editionNumber = edMatch ? Number(edMatch[1]) : null;
   const webUpdatedLabel = badgeMatch ? decodeXmlEntities(badgeMatch[1]).trim() : null;
@@ -179,12 +179,130 @@ export function parseDigestWebHtml(html) {
   };
 }
 
+const VERSION_RE = /^\d+(?:\.\d+){1,3}$/;
+const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+const ENGLISH_MONTHS = {
+  january: 1,
+  jan: 1,
+  february: 2,
+  feb: 2,
+  march: 3,
+  mar: 3,
+  april: 4,
+  apr: 4,
+  may: 5,
+  june: 6,
+  jun: 6,
+  july: 7,
+  jul: 7,
+  august: 8,
+  aug: 8,
+  september: 9,
+  sep: 9,
+  sept: 9,
+  october: 10,
+  oct: 10,
+  november: 11,
+  nov: 11,
+  december: 12,
+  dec: 12,
+};
+
+export function parseEnglishDateToIso(raw) {
+  const s = String(raw ?? "").trim();
+  if (!s) return null;
+  const match = s.match(/^([A-Za-z]+)\.?\s+(\d{1,2}),\s*(\d{4})$/);
+  if (!match) return null;
+  const month = ENGLISH_MONTHS[match[1].toLowerCase()];
+  const day = Number(match[2]);
+  const year = Number(match[3]);
+  if (!month || !Number.isInteger(day) || !Number.isInteger(year)) return null;
+  const probe = new Date(Date.UTC(year, month - 1, day));
+  if (
+    probe.getUTCFullYear() !== year ||
+    probe.getUTCMonth() !== month - 1 ||
+    probe.getUTCDate() !== day
+  ) {
+    return null;
+  }
+  return `${String(year).padStart(4, "0")}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+}
+
+export function formatByteSize(bytes) {
+  const num = Number(bytes);
+  if (!Number.isFinite(num) || num <= 0) return null;
+  if (num >= 1048576) {
+    return `${(num / 1048576).toFixed(1).replace(/\.0$/, "")}MiB`;
+  }
+  if (num >= 1024) {
+    return `${Math.round(num / 1024)}KiB`;
+  }
+  return `${Math.round(num)}B`;
+}
+
+function readXmlAttr(attrText, name) {
+  const re = new RegExp(`\\b${name}\\s*=\\s*["']([^"']*)["']`, "i");
+  const match = attrText.match(re);
+  return match ? decodeXmlEntities(match[1]).trim() : "";
+}
+
+export function parseChromeCrxUpdateXml(xml) {
+  const text = String(xml ?? "");
+  const match = text.match(/<updatecheck\b([^>]*?)\/?>/i);
+  if (!match) {
+    throw new Error("Chrome CRX XML is missing <updatecheck> element");
+  }
+  const attrs = match[1];
+  const status = readXmlAttr(attrs, "status");
+  if (status.toLowerCase() !== "ok") {
+    throw new Error(`Chrome CRX update status is not ok: "${status || "missing"}"`);
+  }
+  const version = readXmlAttr(attrs, "version");
+  if (!VERSION_RE.test(version)) {
+    throw new Error(`Chrome CRX XML has invalid or missing version: "${version}"`);
+  }
+  const sizeAttr = readXmlAttr(attrs, "size");
+  const sizeBytes = /^\d+$/.test(sizeAttr) ? Number(sizeAttr) : null;
+  return {
+    version,
+    versionBadge: `v${version}`,
+    sizeBytes: sizeBytes !== null && sizeBytes > 0 ? sizeBytes : null,
+    sizeLabel: formatByteSize(sizeBytes),
+  };
+}
+
+export function parseChromeWebStoreHtml(html) {
+  const text = String(html ?? "");
+  const readPair = (label) => {
+    const re = new RegExp(`<div[^>]*>\\s*${label}\\s*<\\/div>\\s*<div[^>]*>\\s*([^<]+?)\\s*<\\/div>`, "i");
+    const m = text.match(re);
+    return m ? decodeXmlEntities(m[1]).trim() : "";
+  };
+  const version = readPair("Version");
+  if (!VERSION_RE.test(version)) {
+    throw new Error(`Chrome Web Store HTML has invalid or missing Version: "${version}"`);
+  }
+  const updatedRaw = readPair("Updated");
+  const sizeRaw = readPair("Size");
+  return {
+    version,
+    versionBadge: `v${version}`,
+    updatedDate: updatedRaw ? parseEnglishDateToIso(updatedRaw) : null,
+    sizeLabel: sizeRaw || null,
+  };
+}
+
 function isValidPodcast(entry) {
   return Boolean(entry && Number.isInteger(entry.episodeCount) && entry.episodeCount > 0 && entry.latestTitle);
 }
 
 function isValidDigest(entry) {
   return Boolean(entry && entry.latestTitle);
+}
+
+function isValidExtension(entry) {
+  return Boolean(entry && typeof entry.version === "string" && VERSION_RE.test(entry.version));
 }
 
 export function mergeNewsStats(prev, fetched) {
@@ -245,21 +363,68 @@ export function mergeNewsStats(prev, fetched) {
     throw new Error("No valid data available for ai-x-digest");
   }
 
-  const timestamps = Object.values(result)
-    .map((entry) => Date.parse(entry.latestPublishedAt || ""))
-    .filter((ts) => Number.isFinite(ts));
-  const latestIso =
-    timestamps.length > 0
-      ? new Date(Math.max(...timestamps)).toISOString()
-      : prev?.updatedAt
-        ? `${prev.updatedAt}T00:00:00.000Z`
-        : null;
-  const updatedAt = latestIso ? formatTaipeiDate(latestIso) : prev?.updatedAt ?? "2026-12-30";
+  const crx = fetched?.["tubesummary-crx"] ?? null;
+  const cws = fetched?.["tubesummary-cws"] ?? null;
+  const prevTube = prev?.extensions?.tubesummary ?? null;
+  let tubeResult;
+
+  if (isValidExtension(crx)) {
+    const version = crx.version;
+    let updatedDate = null;
+    let sizeLabel = crx.sizeLabel ?? null;
+    if (isValidExtension(cws) && cws.version === version) {
+      updatedDate = cws.updatedDate ?? (prevTube?.version === version ? (prevTube.updatedDate ?? null) : null);
+      sizeLabel = cws.sizeLabel ?? crx.sizeLabel ?? (prevTube?.version === version ? (prevTube.sizeLabel ?? null) : null);
+    } else {
+      if (!isValidExtension(cws)) {
+        warnings.push("Chrome Web Store HTML unavailable or invalid; kept CRX version for tubesummary");
+      } else {
+        warnings.push(`Chrome Web Store version (${cws.version}) lags behind CRX (${version}); omitted stale date/size metadata`);
+      }
+      updatedDate = prevTube?.version === version ? (prevTube.updatedDate ?? null) : null;
+      sizeLabel = crx.sizeLabel ?? (prevTube?.version === version ? (prevTube.sizeLabel ?? null) : null);
+    }
+    tubeResult = {
+      version,
+      versionBadge: `v${version}`,
+      updatedDate,
+      sizeLabel,
+    };
+  } else if (isValidExtension(cws)) {
+    warnings.push("Chrome CRX endpoint unavailable; used Chrome Web Store HTML fallback for tubesummary");
+    tubeResult = {
+      version: cws.version,
+      versionBadge: `v${cws.version}`,
+      updatedDate: cws.updatedDate ?? null,
+      sizeLabel: cws.sizeLabel ?? null,
+    };
+  } else if (isValidExtension(prevTube)) {
+    warnings.push("Preserved previous stats for tubesummary (Chrome CRX and Web Store endpoints unavailable)");
+    tubeResult = {
+      version: prevTube.version,
+      versionBadge: `v${prevTube.version}`,
+      updatedDate: prevTube.updatedDate ?? null,
+      sizeLabel: prevTube.sizeLabel ?? null,
+    };
+  } else {
+    throw new Error("No valid data available for tubesummary");
+  }
+
+  const dates = Object.values(result)
+    .map((entry) => (entry.latestPublishedAt ? formatTaipeiDate(entry.latestPublishedAt) : null))
+    .filter((d) => d && ISO_DATE_RE.test(d));
+  if (tubeResult.updatedDate && ISO_DATE_RE.test(tubeResult.updatedDate)) {
+    dates.push(tubeResult.updatedDate);
+  }
+  const updatedAt = dates.length > 0 ? dates.sort().at(-1) : (prev?.updatedAt ?? "2026-12-30");
 
   return {
     stats: {
       updatedAt,
       shows: result,
+      extensions: {
+        tubesummary: tubeResult,
+      },
     },
     warnings,
   };
